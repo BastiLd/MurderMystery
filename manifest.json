@@ -1,0 +1,15 @@
+{
+  "name": "Aktenzeichen Ungelöst — Mord-Mystery-Turnier",
+  "short_name": "Aktenzeichen",
+  "description": "Zwei reale, gerichtlich abgeschlossene Kriminalfälle. Zwei Spieler. Wer erkennt den Täter zuerst?",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0b0d",
+  "theme_color": "#0a0b0d",
+  "lang": "de",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
