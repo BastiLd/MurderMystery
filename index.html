@@ -1070,11 +1070,32 @@ $$("#skipPick .chip").forEach(b=>b.addEventListener("click",()=>{S.cfg.skip=b.da
   $$("#skipPick .chip").forEach(x=>x.classList.toggle("sel",x===b));sxClick();if(S.mode==="room"&&S.host)pushRoom()}));
 $("#rCode").addEventListener("input",e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"")});
 setTheme(store.g("az_theme")||"noir");
-$("#homeStat").textContent=CASES.length+" FÄLLE · "+CASES.reduce((a,c)=>a+c.clues.length,0)+" HINWEISE · ALLE GERICHTLICH ENTSCHIEDEN";
+const BUILD="v2.1 · 25.07.2026";
+$("#homeStat").textContent=CASES.length+" FÄLLE · "+CASES.reduce((a,c)=>a+c.clues.length,0)+" HINWEISE · "+BUILD;
 if(!CASES.length)$("#homeStat").textContent="FEHLER: cases.js wurde nicht geladen";
 syncCfg();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))
-  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+/* Service Worker: registrieren und bei neuer Version EINMAL automatisch neu laden.
+   Verhindert, dass eine alte gecachte Fassung hängen bleibt. */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js").then(reg=>{
+      reg.addEventListener("updatefound",()=>{
+        const nw=reg.installing; if(!nw)return;
+        nw.addEventListener("statechange",()=>{
+          if(nw.state==="installed"&&navigator.serviceWorker.controller){
+            toast("Neue Version gefunden — lade neu …");
+            nw.postMessage("skipWaiting");
+          }
+        });
+      });
+      setInterval(()=>reg.update().catch(()=>{}),60000);
+    }).catch(()=>{});
+    let reloaded=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if(reloaded)return; reloaded=true; location.reload();
+    });
+  });
+}
 </script>
 </body>
 </html>
