@@ -1,92 +1,104 @@
 # AKTENZEICHEN UNGELÖST — Mord-Mystery-Turnier
 
-Ein Zwei-Spieler-Ermittlungsspiel auf Basis von zwei **realen, gerichtlich abgeschlossenen**
-deutschen Kriminalfällen. Läuft komplett im Browser, ohne Installation, ohne Server, offline.
+Ein Zwei-Spieler-Ermittlungsspiel auf Basis **realer, gerichtlich entschiedener** Kriminalfälle aus Europa.
+Läuft komplett im Browser — ohne Installation, ohne Build, auf Wunsch offline.
+
+**Live:** https://bastild.github.io/MurderMystery/
 
 ---
 
 ## Sofort spielen
 
-Doppelklick auf **`index.html`**. Fertig. Kein Node, kein npm, kein Build.
+Doppelklick auf **`index.html`**. Kein Node, kein npm.
 
 ---
 
-## Spielprinzip
+## Zwei Spielmodi
 
-Zwei Spieler sitzen vor einem Bildschirm und bearbeiten **je eine eigene Akte**.
-Nach der gemeinsamen Lesezeit fällt in festen Intervallen ein neuer Hinweis.
-Wer den Täter zuerst korrekt benennt, gewinnt den Punkt — wer falsch anklagt, ist raus.
+**🖥️ Ein Gerät** — ihr sitzt vor einem Bildschirm, links die eine Akte, rechts die andere. Funktioniert komplett offline.
 
-| Ausgang | Folge |
+**📱 Zwei Handys** — einer eröffnet einen Raum und bekommt einen vierstelligen Code, der andere tritt bei.
+Jeder sieht **nur seine eigene Akte**, Punktestand und Spielstand laufen synchron über einen Supabase-Raum.
+Braucht Internet auf beiden Geräten. Der Code gilt 12 Stunden, alte Räume löschen sich selbst.
+
+---
+
+## Spielablauf
+
+1. **Fallauswahl** — Kartenmenü mit Kurzbeschreibung, Schwierigkeit, Land und Anzahl der Beteiligten. Jeder wählt einen eigenen Fall.
+2. **Aktenstudium** — ausführliches Opfer-Dossier, der letzte gesicherte Tag, und die vollständige Liste aller Personen, die als Verdächtige infrage kommen — jede mit Rolle, Verhältnis zum Opfer und dem, was für und gegen sie spricht.
+3. **Ermittlung** — in festen Abständen fällt ein neuer Hinweis. Über der Akte steht durchgehend, **wen die Polizei zu diesem Zeitpunkt tatsächlich verdächtigte**. Drei Reiter: Hinweise, Verdächtige, Opfer. Dazu ein Notizblock.
+4. **Anklage** — jederzeit möglich.
+
+### Wertung
+
+| Ergebnis | Punkte |
 |---|---|
-| Richtige Anklage | 1 Punkt, Fall geschlossen |
-| Halber Treffer (Fall II: Mitverurteilter) | 0,5 Punkte, Fall bleibt offen |
-| Falsche Anklage | 0 Punkte, Ermittlung beendet, Gegner spielt weiter |
+| Alle Beteiligten **und ihre Rollen** korrekt | 1,0 · Fall gelöst |
+| Täter richtig, Rollen der Helfer daneben | 0,7 · Fall gelöst |
+| Nur einen Mitverurteilten erwischt | 0,4 · Fall bleibt offen, weitersuchen erlaubt |
+| Unschuldigen beschuldigt | 0 · Ermittlung beendet |
 
 Bei Punktgleichstand gewinnt, wer mit **weniger Hinweisen** ausgekommen ist.
 
-**Empfohlene Einstellung:** 6 Hinweise · 4 Min Briefing · 4 Min Takt → rund 24 Minuten bis zum letzten Hinweis.
-Vor Hinweis 6 sind beide Fälle noch echt offen, danach wird es eindeutig.
+### Skip
 
-**Tastenkürzel:** `Leertaste` Pause · `1` / `2` Anklage erheben · `T` Optik · `F` Vollbild · `Esc` Dialog schließen
+Standardmäßig **unbegrenzt und ohne Strafe** — wer nicht warten will, holt den nächsten Hinweis sofort.
+Umstellbar auf „kostet 0,1 Punkte je Skip" (wird erst vom Gewinn abgezogen, nie negativ) oder „kein Skip".
+
+**Tastenkürzel:** `Leertaste` Pause · `S` Skip · `1`/`2` Anklage · `T` Optik · `F` Vollbild · `Esc` schließen
+
+**Empfohlene Einstellung:** 7 Hinweise · 5 Min Aktenstudium · 4 Min Takt → rund 29 Minuten.
 
 ---
 
 ## Die Fälle
 
-**Akte I — „Die geschützte Wohnung“** · Berlin-Zehlendorf, 28.08.2024
-Femizid an einer 36-jährigen Mutter von vier Kindern vor ihrer geheim gehaltenen Schutzwohnung.
-LG Berlin I, 26.02.2025 (535 Ks 9/24): lebenslang, besondere Schwere der Schuld.
-BGH 5 StR 368/25 vom 26.08.2025: Revision verworfen — seit 09.09.2025 rechtskräftig.
+| Fall | Ort | Jahr | Besonderheit |
+|---|---|---|---|
+| Die geschützte Wohnung | Berlin-Zehlendorf 🇩🇪 | 2024 | Femizid trotz Gewaltschutz — BGH-bestätigt |
+| Der Unfallfahrer, der keiner war | Klipphausen 🇩🇪 | 2024 | Aus Fahrerflucht wird Auftragsmord — **zwei Verurteilte, Rollen zuordnen** |
+| Der Nachbar, der schwieg | 🇩🇪 | 2003 | Cold Case, spät aufgeklärt |
+| Ignoto 1 | Bergamo 🇮🇹 | 2010 | Größtes DNA-Massenscreening Europas |
+| Der Brunnen von Rianxo | Galicien 🇪🇸 | 2016 | 500 Tage Suche, Zufallsfestnahme |
 
-**Akte II — „Die tägliche Runde“** · Klipphausen-Ullendorf, 27.09.2024
-Ein 76-jähriger Rechtsanwalt und Ex-Insolvenzverwalter wird auf seiner Joggingrunde von einem
-SUV ohne Kennzeichen überfahren. LG Dresden, 13.05.2026 nach 44 Verhandlungstagen:
-lebenslange Freiheitsstrafe für die Ehefrau und den früheren Hausmeister.
-
-### Umgang mit den Namen
-Namen erscheinen **exakt so, wie sie in der deutschen Presse veröffentlicht wurden** —
-in Fall II als Vorname plus Initiale (Ramona B., Claus T., Peter B.), in Fall I gar nicht,
-weil die Presse dort keine Namen genannt hat. Dort stehen ausschließlich Rollen
-(„Der geschiedene Ehemann, 50"). Keine Adressen, keine Angehörigen-Namen, keine Fotos.
-
-### Quellen
-- Bundesgerichtshof, PM Nr. 165/2025 vom 09.09.2025 (Beschluss 5 StR 368/25)
-- Legal Tribune Online, 09.09.2025
-- Der Tagesspiegel, 27.01.2025 (dpa)
-- Radio Dresden, 02.06.2025 und 13.05.2026
+### Umgang mit Namen
+Verurteilte erscheinen **exakt so, wie die Presse des jeweiligen Landes sie nennt** — in Deutschland als Vorname plus Initiale, in Fällen ohne Namensnennung (Berlin) ausschließlich als Rolle.
+**Zu Unrecht Verdächtigte werden nie namentlich genannt**, nur mit ihrer Funktion. Keine Adressen, keine Fotos, keine Angehörigen-Namen.
+Jeder einzelne Hinweis nennt und **verlinkt** seine Quelle; am Ende jeder Runde steht die vollständige Linkliste mit Urteilen, PDFs und Presseartikeln.
 
 ---
 
-## Auf GitHub Pages veröffentlichen
-
-### Variante A — mit dem beiliegenden Skript (PowerShell)
+## Auf GitHub Pages aktualisieren
 
 ```powershell
 cd C:\Users\basti\Documents\MurderRateSpielWeb
-.\deploy.ps1 -RepoUrl "https://github.com/BastiLd/MurderMystery.git"
-```
-
-Danach einmalig auf GitHub: **Settings → Pages → Source: „Deploy from a branch" → Branch `main` / `(root)`**.
-Nach ein bis zwei Minuten ist die Seite unter `https://bastild.github.io/MurderMystery/` erreichbar.
-
-### Variante B — von Hand
-
-```powershell
-cd C:\Users\basti\Documents\MurderRateSpielWeb
-git init
 git add .
-git commit -m "Aktenzeichen Ungelöst"
-git branch -M main
-git remote add origin https://github.com/BastiLd/MurderMystery.git
-git push -u origin main
+git commit -m "Neue Engine: Fallmenue, Handymodus, Rollenanklage, Skip"
+git push
 ```
 
-### Spätere Änderungen
+Nach etwa einer Minute ist die Änderung unter https://bastild.github.io/MurderMystery/ live.
+Falls der Browser die alte Version zeigt: `Strg + F5`.
+
+---
+
+## Fälle ergänzen
+
+Alle Falldaten stehen in **`cases.json`** (Quelle) und **`cases.js`** (was das Spiel lädt).
+Nach dem Bearbeiten von `cases.json` neu erzeugen:
 
 ```powershell
-git add . ; git commit -m "Update" ; git push
+cd C:\Users\basti\Documents\MurderRateSpielWeb
+python -c "import json,io; d=json.load(io.open('cases.json',encoding='utf-8')); io.open('cases.js','w',encoding='utf-8').write('window.CASES = '+json.dumps(d,ensure_ascii=False,indent=1)+';')"
 ```
+
+Ein Fall braucht: `id, land, title, subtitle, file, place, date, year, court, difficulty (1–4), teaser, tags[],
+victim{name,dossier,lastDay}, intro[3], suspects[{id,name,init,role,bio}], truth{taeter[],helfer[]},
+policeTrack[{after,focus,note}], clues[{cat,label,title,text,quote?,src,url,sketch?}], links[{t,u,kind}],
+solution{who,text,quote,verdict,status}`.
+
+Kategorien mit eigener Farbe: `tatort`, `forensik`, `zeuge`, `dokument`, `motiv`, `verhoer`, `prozess`, `digital`, `alibi`.
 
 ---
 
@@ -94,24 +106,8 @@ git add . ; git commit -m "Update" ; git push
 
 | Datei | Zweck |
 |---|---|
-| `index.html` | Das komplette Spiel — Struktur, Design, Logik und Falldaten in einer Datei |
-| `manifest.json` | Macht die Seite als App installierbar |
-| `sw.js` | Service Worker: Offline-Betrieb nach dem ersten Aufruf |
-| `icon.svg` | App-Icon |
-| `.nojekyll` | Verhindert, dass GitHub Pages die Dateien umbaut |
-| `deploy.ps1` | Ein-Befehl-Deployment nach GitHub Pages |
-
-## Inhalte ändern
-
-Alle Fälle, Hinweise und Verdächtigen stehen als JavaScript-Objekt `CASES` in `index.html`
-(zu finden über die Suche nach `const CASES`). Ein Hinweis sieht so aus:
-
-```js
-{ cat:"forensik", label:"Rechtsmedizin", title:"Überschrift",
-  text:"Fließtext des Hinweises.",
-  quote:"Optionales wörtliches Zitat",
-  src:"Quellenangabe" }
-```
-
-Verfügbare Kategorien (`cat`) mit eigener Farbe: `tatort`, `forensik`, `zeuge`,
-`dokument`, `motiv`, `verhoer`, `prozess`.
+| `index.html` | Spiel: Struktur, Design, Logik |
+| `cases.js` | Falldaten (wird geladen) |
+| `cases.json` | Falldaten zum Bearbeiten |
+| `manifest.json`, `sw.js`, `icon.svg` | App-Installation und Offline-Betrieb |
+| `deploy.ps1` | Ein-Befehl-Deployment |

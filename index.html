@@ -2,1288 +2,1079 @@
 <html lang="de" data-theme="noir">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AKTENZEICHEN — Mord-Mystery-Turnier</title>
-<meta name="description" content="Zwei reale, gerichtlich abgeschlossene Kriminalfälle. Zwei Spieler. Wer erkennt den Täter zuerst?">
-<meta name="theme-color" content="#0b0c0e">
+<meta name="description" content="Reale, gerichtlich abgeschlossene Kriminalfälle. Zwei Ermittler. Wer erkennt den Täter zuerst?">
+<meta name="theme-color" content="#0a0b0d">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230b0c0e'/><path d='M50 18 L78 34 v22 c0 16-12 26-28 32C34 82 22 72 22 56V34z' fill='none' stroke='%23c1121f' stroke-width='7'/><circle cx='50' cy='52' r='9' fill='%23c1121f'/></svg>">
+<link rel="icon" href="icon.svg">
 <style>
-/* ============================================================
-   AKTENZEICHEN — Mord-Mystery-Turnier
-   Single-File Web-App. Kein Build, keine Abhängigkeiten.
-   ============================================================ */
-
-/* ---------- THEMES ---------- */
 :root{
-  --radius:14px; --radius-sm:9px;
-  --fTitle:"Playfair Display",Georgia,"Times New Roman",serif;
-  --fMono:"Courier New",Courier,monospace;
-  --fUI:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --shadow:0 18px 45px rgba(0,0,0,.45);
-  --ease:cubic-bezier(.16,1,.3,1);
+  --r:14px; --r2:9px;
+  --fT:"Playfair Display",Georgia,"Times New Roman",serif;
+  --fM:"Courier New",Courier,monospace;
+  --fU:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sh:0 18px 45px rgba(0,0,0,.45); --e:cubic-bezier(.16,1,.3,1);
+  --lh:28px;
 }
-:root[data-theme="noir"]{
-  --bg:#0a0b0d; --bg2:#111318; --panel:#15171d; --panel2:#1b1e25;
-  --line:#282c35; --line2:#343945;
-  --txt:#e9e5db; --muted:#8a8f9b; --dim:#5f6470;
-  --accent:#c1121f; --accentSoft:#e0404c; --accent2:#d9a441;
-  --paper:#e9e2d0; --paperInk:#1c1a15; --paperLine:#cabfa4;
-  --stamp:#b01e28; --ok:#3fa66a; --warn:#d9a441;
-  --grain:.055; --vig:.55;
-  --p1:#d9a441; --p2:#5fa8d3;
-}
-:root[data-theme="clean"]{
-  --bg:#f3f5f8; --bg2:#ffffff; --panel:#ffffff; --panel2:#f7f9fc;
-  --line:#e1e6ee; --line2:#cfd7e3;
-  --txt:#131a26; --muted:#5d6879; --dim:#8b95a5;
-  --accent:#2557d6; --accentSoft:#4a7bf0; --accent2:#0d8a9e;
-  --paper:#ffffff; --paperInk:#131a26; --paperLine:#e1e6ee;
-  --stamp:#2557d6; --ok:#158a52; --warn:#b8791b;
-  --grain:0; --vig:0;
-  --shadow:0 14px 34px rgba(20,32,60,.10);
-  --p1:#b8791b; --p2:#2557d6;
-}
-:root[data-theme="retro"]{
-  --bg:#e8dcc2; --bg2:#f2e9d5; --panel:#f0e6cf; --panel2:#f6efdd;
-  --line:#c9b894; --line2:#b6a179;
-  --txt:#382d1e; --muted:#7b6a4f; --dim:#9b8a6c;
-  --accent:#8c3b1e; --accentSoft:#ab5230; --accent2:#9c7a24;
-  --paper:#fbf5e5; --paperInk:#382d1e; --paperLine:#d9c9a6;
-  --stamp:#8c3b1e; --ok:#4a7038; --warn:#9c7a24;
-  --grain:.07; --vig:.22;
-  --shadow:0 14px 34px rgba(80,60,30,.22);
-  --p1:#8c3b1e; --p2:#4a6070;
-}
+:root[data-theme=noir]{--bg:#0a0b0d;--bg2:#111318;--pn:#15171d;--pn2:#1b1e25;--ln:#282c35;--ln2:#343945;
+ --tx:#e9e5db;--mu:#8a8f9b;--dm:#5f6470;--ac:#c1121f;--acs:#e0404c;--ac2:#d9a441;
+ --pa:#e9e2d0;--pi:#1c1a15;--pl:#cbc0a6;--st:#b01e28;--ok:#3fa66a;--wn:#d9a441;--gr:.055;--vg:.55;--p1:#d9a441;--p2:#5fa8d3}
+:root[data-theme=clean]{--bg:#f3f5f8;--bg2:#fff;--pn:#fff;--pn2:#f7f9fc;--ln:#e1e6ee;--ln2:#cfd7e3;
+ --tx:#131a26;--mu:#5d6879;--dm:#8b95a5;--ac:#2557d6;--acs:#4a7bf0;--ac2:#0d8a9e;
+ --pa:#fff;--pi:#131a26;--pl:#e4e9f1;--st:#2557d6;--ok:#158a52;--wn:#b8791b;--gr:0;--vg:0;
+ --sh:0 14px 34px rgba(20,32,60,.1);--p1:#b8791b;--p2:#2557d6}
+:root[data-theme=retro]{--bg:#e8dcc2;--bg2:#f2e9d5;--pn:#f0e6cf;--pn2:#f6efdd;--ln:#c9b894;--ln2:#b6a179;
+ --tx:#382d1e;--mu:#7b6a4f;--dm:#9b8a6c;--ac:#8c3b1e;--acs:#ab5230;--ac2:#9c7a24;
+ --pa:#fbf5e5;--pi:#382d1e;--pl:#dccca9;--st:#8c3b1e;--ok:#4a7038;--wn:#9c7a24;--gr:.07;--vg:.22;
+ --sh:0 14px 34px rgba(80,60,30,.22);--p1:#8c3b1e;--p2:#4a6070}
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{
-  font-family:var(--fUI); background:var(--bg); color:var(--txt);
-  line-height:1.55; overflow-x:hidden;
-  transition:background .5s var(--ease), color .5s var(--ease);
-  -webkit-font-smoothing:antialiased;
-}
-/* Filmkorn + Vignette */
-body::before{
-  content:""; position:fixed; inset:0; z-index:9998; pointer-events:none;
-  opacity:var(--grain); mix-blend-mode:overlay; transition:opacity .5s;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-body::after{
-  content:""; position:fixed; inset:0; z-index:9997; pointer-events:none;
-  opacity:var(--vig); transition:opacity .5s;
-  background:radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0,0,0,.75) 100%);
-}
-::selection{background:var(--accent);color:#fff}
+html{scroll-behavior:smooth}
+body{font-family:var(--fU);background:var(--bg);color:var(--tx);line-height:1.55;overflow-x:hidden;
+ transition:background .5s var(--e),color .5s var(--e);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:var(--gr);mix-blend-mode:overlay;transition:opacity .5s;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;z-index:9997;pointer-events:none;opacity:var(--vg);transition:opacity .5s;
+ background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.75) 100%)}
+::selection{background:var(--ac);color:#fff}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none}
-:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:3px;border-radius:6px}
+a{color:var(--ac2)}
 
-/* ---------- SCREEN SYSTEM ---------- */
 .screen{display:none;min-height:100dvh;position:relative;z-index:1}
-.screen.on{display:block;animation:fadeUp .55s var(--ease)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.wrap{max-width:1420px;margin:0 auto;padding:clamp(16px,3vw,38px)}
-.narrow{max-width:920px}
+.screen.on{display:block;animation:fu .55s var(--e)}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(16px,3vw,38px)}
+.narrow{max-width:980px}
+h1,h2,h3,h4{font-family:var(--fT);font-weight:700;line-height:1.12;letter-spacing:-.01em}
+.kick{font-family:var(--fM);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.mu{color:var(--mu)} .mo{font-family:var(--fM)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--ln2),transparent);margin:30px 0}
 
-/* ---------- TYPO ---------- */
-h1,h2,h3,h4{font-family:var(--fTitle);font-weight:700;line-height:1.12;letter-spacing:-.01em}
-.kicker{
-  font-family:var(--fMono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;
-  color:var(--accent);font-weight:700
-}
-.muted{color:var(--muted)}
-.mono{font-family:var(--fMono)}
+/* ---- BUTTONS ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:var(--r2);
+ font-family:var(--fM);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+ border:1px solid var(--ln2);background:var(--pn);color:var(--tx);transition:all .22s var(--e);text-decoration:none}
+.btn:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.btn:active{transform:none}
+.btn-p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn-p:hover{background:var(--acs);border-color:var(--acs)}
+.btn-lg{padding:18px 42px;font-size:14px}
+.btn-s{padding:9px 15px;font-size:11px;letter-spacing:.12em}
+.btn-g{background:transparent}
+.btn:disabled{opacity:.34;cursor:not-allowed;transform:none!important;border-color:var(--ln)!important;box-shadow:none!important}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row-c{justify-content:center}
 
-/* ---------- LANDING ---------- */
+/* ---- HERO ---- */
 .hero{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:clamp(20px,5vw,60px)}
-.hero-in{max-width:840px;width:100%}
-.seal{
-  width:96px;height:96px;margin:0 auto 26px;display:grid;place-items:center;
-  border:2px solid var(--accent);border-radius:50%;position:relative;
-  animation:sealIn 1s var(--ease) both;
-}
-.seal svg{width:50px;height:50px}
-.seal::after{
-  content:"";position:absolute;inset:-11px;border:1px dashed var(--line2);border-radius:50%;
-  animation:spin 44s linear infinite
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes sealIn{from{opacity:0;transform:scale(.75) rotate(-25deg)}to{opacity:1;transform:none}}
-.hero h1{
-  font-size:clamp(46px,10vw,104px);line-height:.92;margin:.12em 0 .18em;letter-spacing:-.03em;
-}
-.hero h1 em{font-style:normal;color:var(--accent);display:block}
-.lede{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:610px;margin:0 auto 30px}
-.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:30px 0}
+.seal{width:92px;height:92px;margin:0 auto 24px;display:grid;place-items:center;border:2px solid var(--ac);border-radius:50%;position:relative;animation:si 1s var(--e) both}
+.seal svg{width:48px;height:48px}
+.seal::after{content:"";position:absolute;inset:-11px;border:1px dashed var(--ln2);border-radius:50%;animation:sp 44s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes si{from{opacity:0;transform:scale(.75) rotate(-25deg)}to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(44px,10vw,100px);line-height:.92;margin:.1em 0 .16em;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--ac);display:block}
+.lede{font-size:clamp(16px,2vw,20px);color:var(--mu);max-width:620px;margin:0 auto 28px}
+.warn{border:1px solid var(--ln2);border-left:4px solid var(--ac);background:var(--pn);border-radius:var(--r2);
+ padding:16px 20px;text-align:left;font-size:14px;color:var(--mu);margin:0 auto 26px;max-width:700px}
+.warn b{color:var(--tx);display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
-.warnbox{
-  border:1px solid var(--line2);border-left:4px solid var(--accent);
-  background:var(--panel);border-radius:var(--radius-sm);
-  padding:16px 20px;text-align:left;font-size:14px;color:var(--muted);margin:0 auto 26px;max-width:680px
-}
-.warnbox strong{color:var(--txt);display:block;margin-bottom:4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+/* ---- CARDS / FORM ---- */
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:clamp(18px,3vw,30px);box-shadow:var(--sh)}
+.grid{display:grid;gap:18px}
+.fld{display:grid;gap:9px}
+.fld label{font-family:var(--fM);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.inp{width:100%;padding:13px 15px;background:var(--bg2);border:1px solid var(--ln2);border-radius:var(--r2);font-size:15px;transition:border-color .2s}
+.inp:focus{outline:none;border-color:var(--ac)}
+.sl{display:flex;align-items:center;gap:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:99px;background:var(--ln2);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ac);border:3px solid var(--bg);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ac);border:3px solid var(--bg);cursor:pointer}
+.slv{font-family:var(--fM);font-size:14px;font-weight:700;color:var(--ac2);min-width:104px;text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:99px;border:1px solid var(--ln2);background:var(--bg2);
+ font-size:12px;font-family:var(--fM);letter-spacing:.09em;text-transform:uppercase;transition:all .2s}
+.chip i{width:12px;height:12px;border-radius:50%;display:block}
+.chip.sel{border-color:var(--ac);color:var(--ac)}
+.chip:hover{transform:translateY(-1px)}
+.hint{font-size:12px;color:var(--dm);font-style:italic}
+.est{text-align:center;font-family:var(--fM);font-size:13px;color:var(--mu);padding:15px;border:1px dashed var(--ln2);border-radius:var(--r2)}
+.est b{color:var(--ac2);font-size:19px}
 
-/* ---------- BUTTONS ---------- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:14px 30px;border-radius:var(--radius-sm);
-  font-family:var(--fMono);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  border:1px solid var(--line2);background:var(--panel);color:var(--txt);
-  transition:all .22s var(--ease);position:relative;overflow:hidden
-}
-.btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.3)}
-.btn:active{transform:translateY(0)}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accentSoft);border-color:var(--accentSoft);box-shadow:0 12px 34px color-mix(in srgb,var(--accent) 45%,transparent)}
-.btn-lg{padding:18px 44px;font-size:14px}
-.btn-sm{padding:9px 16px;font-size:11px;letter-spacing:.13em}
-.btn-ghost{background:transparent}
-.btn:disabled{opacity:.34;cursor:not-allowed;transform:none!important;border-color:var(--line)!important;box-shadow:none!important}
-.btn-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+/* ---- MODUS-KARTEN ---- */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mode{text-align:left;padding:24px;border-radius:var(--r);border:1px solid var(--ln2);background:var(--pn);transition:all .25s var(--e)}
+.mode:hover{border-color:var(--ac);transform:translateY(-3px);box-shadow:var(--sh)}
+.mode .ic{font-size:30px;margin-bottom:12px;display:block}
+.mode h3{font-size:20px;margin-bottom:6px}
+.mode p{font-size:13.5px;color:var(--mu)}
 
-/* ---------- SETUP ---------- */
-.card{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:clamp(18px,3vw,30px);box-shadow:var(--shadow)
-}
-.setup-grid{display:grid;gap:18px}
-.field{display:grid;gap:9px}
-.field label{font-family:var(--fMono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.input{
-  width:100%;padding:13px 15px;background:var(--bg2);border:1px solid var(--line2);
-  border-radius:var(--radius-sm);color:var(--txt);font-size:15px;transition:border-color .2s
-}
-.input:focus{outline:none;border-color:var(--accent)}
-.slider-row{display:flex;align-items:center;gap:16px}
-input[type=range]{
-  -webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:99px;
-  background:var(--line2);outline:none
-}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);
-  border:3px solid var(--bg);cursor:pointer;transition:transform .15s;box-shadow:0 2px 8px rgba(0,0,0,.4)
-}
-input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.22)}
-input[type=range]::-moz-range-thumb{
-  width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);cursor:pointer
-}
-.slider-val{
-  font-family:var(--fMono);font-size:15px;font-weight:700;color:var(--accent2);
-  min-width:96px;text-align:right;font-variant-numeric:tabular-nums
-}
-.theme-picker{display:flex;gap:10px;flex-wrap:wrap}
-.theme-dot{
-  display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:99px;
-  border:1px solid var(--line2);background:var(--bg2);font-size:12px;font-family:var(--fMono);
-  letter-spacing:.1em;text-transform:uppercase;transition:all .2s
-}
-.theme-dot i{width:13px;height:13px;border-radius:50%;display:block;border:1px solid rgba(128,128,128,.35)}
-.theme-dot.sel{border-color:var(--accent);color:var(--accent)}
-.theme-dot:hover{transform:translateY(-1px)}
-.est{
-  text-align:center;font-family:var(--fMono);font-size:13px;color:var(--muted);
-  padding:15px;border:1px dashed var(--line2);border-radius:var(--radius-sm);margin-top:4px
-}
-.est b{color:var(--accent2);font-size:19px}
-.hint{font-size:12px;color:var(--dim);font-style:italic}
+/* ---- FALLAUSWAHL ---- */
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.cs{position:relative;text-align:left;border-radius:var(--r);border:1px solid var(--ln2);background:var(--pn);
+ padding:20px;transition:all .25s var(--e);overflow:hidden;display:flex;flex-direction:column;gap:10px;min-height:212px}
+.cs::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ln2);transition:background .25s}
+.cs:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:var(--sh)}
+.cs:hover::before{background:var(--ac)}
+.cs.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--pn))}
+.cs.sel::before{background:var(--ac)}
+.cs.taken{opacity:.38;pointer-events:none}
+.cs-top{display:flex;align-items:center;gap:8px;font-family:var(--fM);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.cs h3{font-size:20px;line-height:1.15}
+.cs .tz{font-size:13.5px;color:var(--mu);flex:1}
+.cs-bot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--fM);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.dots{display:flex;gap:3px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ln2)}
+.dots i.on{background:var(--ac2)}
+.badge{padding:3px 9px;border-radius:99px;border:1px solid var(--ln2);color:var(--mu)}
+.badge.multi{border-color:var(--ac);color:var(--ac)}
+.pick{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+ background:var(--ac);color:#fff;font-family:var(--fM);font-size:11px;font-weight:700;opacity:0;transform:scale(.5);transition:all .25s var(--e)}
+.cs.sel .pick{opacity:1;transform:none}
+.selbar{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);
+ border-top:1px solid var(--ln);padding:14px 0;margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;z-index:20}
 
-/* ---------- BRIEFING ---------- */
-.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
-.brief{
-  background:var(--paper);color:var(--paperInk);border-radius:var(--radius);
-  padding:clamp(20px,2.6vw,32px);box-shadow:var(--shadow);position:relative;overflow:hidden;
-  font-family:var(--fMono);
-  background-image:repeating-linear-gradient(var(--paper) 0 27px,var(--paperLine) 27px 28px);
-  background-attachment:local
-}
-.brief::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--stamp);opacity:.7
-}
-.brief h3{font-family:var(--fTitle);font-size:clamp(21px,2.4vw,29px);margin-bottom:4px;color:var(--paperInk)}
-.brief .file-no{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--stamp);font-weight:700}
-.brief .meta{
-  display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 17px;padding-bottom:16px;
-  border-bottom:1px solid var(--paperLine)
-}
-.tag{
-  font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;padding:4px 10px;
-  border:1px solid var(--paperLine);border-radius:99px;background:rgba(0,0,0,.035)
-}
-.brief p{font-size:14.5px;margin-bottom:12px}
-.brief .player-badge{
-  position:absolute;top:0;right:0;padding:7px 16px;font-size:11px;letter-spacing:.2em;
-  text-transform:uppercase;font-weight:700;color:#fff;background:var(--stamp);
-  border-bottom-left-radius:var(--radius-sm)
-}
-.stamp{
-  position:absolute;right:20px;bottom:16px;border:3px solid var(--stamp);color:var(--stamp);
-  padding:5px 13px;font-size:12px;font-weight:700;letter-spacing:.2em;transform:rotate(-9deg);
-  opacity:.42;border-radius:4px;pointer-events:none
-}
+/* ---- PAPIER / AKTE ---- */
+.paper{background:var(--pa);color:var(--pi);border-radius:var(--r);padding:clamp(20px,2.6vw,30px);
+ box-shadow:var(--sh);position:relative;overflow:hidden;font-family:var(--fM)}
+.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--st);opacity:.7}
+.paper h3{font-family:var(--fT);font-size:clamp(21px,2.4vw,28px);margin-bottom:4px;color:var(--pi)}
+.fno{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--st);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 16px;padding-bottom:15px;border-bottom:1px solid var(--pl)}
+.tag{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--pl);border-radius:99px;background:rgba(0,0,0,.035)}
+/* Zeilenraster: Text sitzt exakt auf den Linien */
+.lined{line-height:var(--lh);background-image:linear-gradient(var(--pl) 1px,transparent 1px);
+ background-size:100% var(--lh);background-position:0 calc(var(--lh) - 1px)}
+.lined p{font-size:14px;margin:0 0 var(--lh)}
+.lined p:last-child{margin-bottom:0}
+.pbadge{position:absolute;top:0;right:0;padding:7px 16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+ font-weight:700;color:#fff;background:var(--st);border-bottom-left-radius:var(--r2)}
+.stamp{position:absolute;right:20px;bottom:14px;border:3px solid var(--st);color:var(--st);padding:5px 13px;font-size:12px;
+ font-weight:700;letter-spacing:.2em;transform:rotate(-9deg);opacity:.4;border-radius:4px;pointer-events:none}
+.sec-h{font-family:var(--fM);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--st);
+ font-weight:700;margin:22px 0 10px;padding-top:16px;border-top:1px dashed var(--pl)}
+.rost{display:grid;gap:10px}
+.rp{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1px solid var(--pl);border-radius:var(--r2);background:rgba(0,0,0,.025)}
+.av{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:var(--st);color:#fff;
+ font-family:var(--fM);font-size:14px;font-weight:700}
+.rp .nm{font-weight:700;font-size:13.5px}
+.rp .rl{font-size:11px;color:#7a7365;letter-spacing:.05em;text-transform:uppercase}
+.rp .bi{font-size:12.5px;margin-top:5px;line-height:1.6}
 
-.bigclock{
-  text-align:center;margin:34px 0 8px;font-family:var(--fMono);
-}
-.bigclock .t{
-  font-size:clamp(52px,11vw,110px);font-weight:700;letter-spacing:-.02em;line-height:1;
-  font-variant-numeric:tabular-nums;color:var(--accent)
-}
-.bigclock .l{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.bigclock{text-align:center;margin:30px 0 6px;font-family:var(--fM)}
+.bigclock .t{font-size:clamp(50px,11vw,104px);font-weight:700;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ac)}
+.bigclock .l{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mu);margin-top:8px}
 
-/* ---------- GAME HEADER ---------- */
-.gh{
-  position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);padding:11px clamp(12px,3vw,26px)
-}
-.gh-in{max-width:1420px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.gh-logo{font-family:var(--fMono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:700;white-space:nowrap}
-.score{display:flex;align-items:center;gap:11px;margin-left:auto;flex-wrap:wrap}
-.sc{
-  display:flex;align-items:center;gap:9px;padding:7px 14px;border-radius:99px;
-  border:1px solid var(--line2);background:var(--panel);font-size:13px
-}
-.sc .n{font-weight:600;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sc .p{font-family:var(--fMono);font-weight:700;font-size:16px;color:var(--accent2);font-variant-numeric:tabular-nums}
-.sc.p1{border-left:3px solid var(--p1)} .sc.p2{border-left:3px solid var(--p2)}
-.gh-tools{display:flex;gap:7px}
-.icb{
-  width:36px;height:36px;display:grid;place-items:center;border-radius:9px;
-  border:1px solid var(--line2);background:var(--panel);transition:all .2s
-}
-.icb:hover{border-color:var(--accent);color:var(--accent)}
+/* ---- HEADER ---- */
+.gh{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding:10px clamp(12px,3vw,26px)}
+.gh-in{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:var(--fM);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--ac);font-weight:700;white-space:nowrap}
+.sc-wrap{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.sc{display:flex;align-items:center;gap:9px;padding:6px 14px;border-radius:99px;border:1px solid var(--ln2);background:var(--pn);font-size:13px}
+.sc .n{font-weight:600;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc .p{font-family:var(--fM);font-weight:700;font-size:16px;color:var(--ac2);font-variant-numeric:tabular-nums}
+.sc.a{border-left:3px solid var(--p1)} .sc.b{border-left:3px solid var(--p2)}
+.icb{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--ln2);background:var(--pn);transition:all .2s}
+.icb:hover{border-color:var(--ac);color:var(--ac)}
 .icb svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.roomtag{font-family:var(--fM);font-size:11px;letter-spacing:.2em;padding:6px 12px;border-radius:99px;border:1px dashed var(--ac2);color:var(--ac2)}
 
-/* ---------- BOARD ---------- */
-.board{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,22px);align-items:start}
-.lane{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;display:flex;flex-direction:column;position:relative;
-  transition:opacity .4s,filter .4s
-}
-.lane.closed{opacity:.62}
-.lane-top{padding:16px 18px;border-bottom:1px solid var(--line);background:var(--panel2)}
-.lane-title{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
-.lane-title h3{font-size:clamp(16px,1.9vw,21px);line-height:1.2}
-.who{
-  font-family:var(--fMono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
-  padding:4px 10px;border-radius:99px;color:#fff;white-space:nowrap;font-weight:700
-}
-.who.p1{background:var(--p1)} .who.p2{background:var(--p2)}
-.lane-sub{font-family:var(--fMono);font-size:11px;color:var(--muted);letter-spacing:.09em;margin-top:5px}
+/* ---- BOARD ---- */
+.board{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,20px);align-items:start}
+.board.solo{grid-template-columns:minmax(0,760px);justify-content:center}
+.lane{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:opacity .4s}
+.lane.closed{opacity:.66}
+.lt{padding:15px 18px;border-bottom:1px solid var(--ln);background:var(--pn2)}
+.lt-top{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+.lt h3{font-size:clamp(16px,1.9vw,21px);line-height:1.2}
+.who{font-family:var(--fM);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:99px;color:#fff;white-space:nowrap;font-weight:700}
+.who.a{background:var(--p1)} .who.b{background:var(--p2)}
+.lt-sub{font-family:var(--fM);font-size:11px;color:var(--mu);letter-spacing:.08em;margin-top:5px}
 
-.timer-bar{display:flex;align-items:center;gap:15px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.ring{width:56px;height:56px;flex-shrink:0;position:relative}
+.tbar{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid var(--ln)}
+.ring{width:54px;height:54px;flex-shrink:0;position:relative}
 .ring svg{transform:rotate(-90deg);width:100%;height:100%}
 .ring circle{fill:none;stroke-width:4;stroke-linecap:round}
-.ring .bg{stroke:var(--line2)}
-.ring .fg{stroke:var(--accent);transition:stroke-dashoffset .95s linear,stroke .3s}
-.ring .num{
-  position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fMono);
-  font-size:11px;font-weight:700;font-variant-numeric:tabular-nums
-}
-.timer-info{flex:1;min-width:0}
-.timer-info .big{font-family:var(--fMono);font-size:15px;font-weight:700;letter-spacing:.05em}
-.timer-info .small{font-size:11.5px;color:var(--muted);font-family:var(--fMono);letter-spacing:.08em}
-.pips{display:flex;gap:4px;margin-top:7px;flex-wrap:wrap}
-.pip{width:20px;height:3px;border-radius:2px;background:var(--line2);transition:background .35s}
-.pip.on{background:var(--accent)}
+.ring .bgc{stroke:var(--ln2)}
+.ring .fgc{stroke:var(--ac);transition:stroke-dashoffset .95s linear,stroke .3s}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fM);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.tinfo{flex:1;min-width:0}
+.tinfo .big{font-family:var(--fM);font-size:15px;font-weight:700;letter-spacing:.04em}
+.tinfo .sm{font-size:11.5px;color:var(--mu);font-family:var(--fM);letter-spacing:.07em}
+.pips{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.pip{width:18px;height:3px;border-radius:2px;background:var(--ln2);transition:background .35s}
+.pip.on{background:var(--ac)}
+.skip{padding:8px 12px;border-radius:var(--r2);border:1px solid var(--ln2);background:var(--bg2);font-family:var(--fM);
+ font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.skip:hover:not(:disabled){border-color:var(--ac2);color:var(--ac2)}
+.skip:disabled{opacity:.3;cursor:not-allowed}
 
-.deck{
-  padding:16px 18px;display:flex;flex-direction:column;gap:13px;
-  max-height:min(56vh,560px);overflow-y:auto;scroll-behavior:smooth
-}
-.deck::-webkit-scrollbar{width:7px}
-.deck::-webkit-scrollbar-track{background:transparent}
-.deck::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
-.deck::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+/* Polizei-Verdacht */
+.ptrack{padding:11px 18px;border-bottom:1px solid var(--ln);background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 10%,transparent),transparent)}
+.ptrack .lbl{font-family:var(--fM);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.ptrack .foc{font-family:var(--fM);font-size:14px;font-weight:700;margin-top:3px}
+.ptrack .nt{font-size:12px;color:var(--mu);margin-top:2px}
 
-.clue{
-  background:var(--paper);color:var(--paperInk);border-radius:var(--radius-sm);
-  padding:15px 17px;box-shadow:0 6px 20px rgba(0,0,0,.22);position:relative;
-  font-family:var(--fMono);animation:dealIn .62s var(--ease) both;transform-origin:top left
-}
-@keyframes dealIn{
-  0%{opacity:0;transform:translateY(-22px) rotate(-2.4deg) scale(.95)}
-  60%{opacity:1;transform:translateY(3px) rotate(.5deg) scale(1.005)}
-  100%{opacity:1;transform:none}
-}
-.clue-head{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
-.cat{
-  font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;
-  padding:3px 9px;border-radius:4px;background:var(--stamp);color:#fff
-}
-.cat.forensik{background:#5a6b8c} .cat.zeuge{background:#6b8c5a} .cat.dokument{background:#8c7a5a}
-.cat.motiv{background:#8c5a6b} .cat.verhoer{background:#7a5a8c} .cat.prozess{background:#4d6b6b}
-.clue-no{font-size:10px;letter-spacing:.15em;color:var(--stamp);font-weight:700;margin-left:auto}
-.clue h4{font-family:var(--fMono);font-size:13px;font-weight:700;letter-spacing:.03em;margin-bottom:6px;text-transform:uppercase}
-.clue p{font-size:13.5px;line-height:1.62}
-.clue .quote{
-  border-left:3px solid var(--stamp);padding:9px 0 9px 13px;margin:11px 0 2px;
-  font-style:italic;font-size:13.5px;background:rgba(0,0,0,.03)
-}
-.clue .src{font-size:10.5px;color:#7a7365;margin-top:11px;padding-top:9px;border-top:1px dashed var(--paperLine);letter-spacing:.04em}
-.clue.fresh::after{
-  content:"NEU";position:absolute;top:-8px;right:-8px;background:var(--accent);color:#fff;
-  font-size:9px;font-weight:700;letter-spacing:.14em;padding:3px 8px;border-radius:4px;
-  animation:blink 1.1s ease-in-out 5
-}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
-.sketch{margin-top:11px;background:rgba(0,0,0,.03);border:1px solid var(--paperLine);border-radius:6px;padding:9px}
-.sketch svg{width:100%;height:auto;display:block}
+/* Tabs */
+.tabs{display:flex;border-bottom:1px solid var(--ln);background:var(--pn2)}
+.tab{flex:1;padding:11px 8px;font-family:var(--fM);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+ color:var(--mu);border-bottom:2px solid transparent;transition:all .2s}
+.tab.on{color:var(--ac);border-bottom-color:var(--ac);background:var(--pn)}
+.pane{display:none;padding:16px 18px;max-height:min(58vh,620px);overflow-y:auto}
+.pane.on{display:flex;flex-direction:column;gap:13px}
+.pane::-webkit-scrollbar{width:7px}
+.pane::-webkit-scrollbar-thumb{background:var(--ln2);border-radius:99px}
+.pane::-webkit-scrollbar-thumb:hover{background:var(--ac)}
 
-.waiting{
-  text-align:center;padding:30px 16px;border:1px dashed var(--line2);border-radius:var(--radius-sm);
-  font-family:var(--fMono);font-size:12px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase
-}
-.waiting .dots::after{content:"";animation:dots 1.5s steps(4,end) infinite}
-@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.clue{background:var(--pa);color:var(--pi);border-radius:var(--r2);padding:15px 17px;box-shadow:0 6px 20px rgba(0,0,0,.22);
+ position:relative;font-family:var(--fM);animation:deal .62s var(--e) both;transform-origin:top left}
+@keyframes deal{0%{opacity:0;transform:translateY(-20px) rotate(-2deg) scale(.96)}60%{opacity:1;transform:translateY(2px) rotate(.4deg)}100%{opacity:1;transform:none}}
+.ch{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+.cat{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:4px;background:var(--st);color:#fff}
+.cat.forensik{background:#5a6b8c}.cat.zeuge{background:#5f7f4e}.cat.dokument{background:#8c7a5a}
+.cat.motiv{background:#8c5a6b}.cat.verhoer{background:#7a5a8c}.cat.prozess{background:#4d6b6b}
+.cat.digital{background:#3f6d7a}.cat.alibi{background:#7d6340}
+.cno{font-size:10px;letter-spacing:.14em;color:var(--st);font-weight:700;margin-left:auto}
+.clue h4{font-family:var(--fM);font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:7px;text-transform:uppercase}
+.clue p{font-size:13.5px;line-height:1.65}
+.clue .q{border-left:3px solid var(--st);padding:9px 0 9px 13px;margin:11px 0 2px;font-style:italic;font-size:13.5px;background:rgba(0,0,0,.03)}
+.clue .src{font-size:10.5px;color:#7a7365;margin-top:11px;padding-top:9px;border-top:1px dashed var(--pl);letter-spacing:.03em}
+.clue .src a{color:var(--st);text-decoration:none;border-bottom:1px solid currentColor}
+.clue.fresh::after{content:"NEU";position:absolute;top:-8px;right:-8px;background:var(--ac);color:#fff;font-size:9px;
+ font-weight:700;letter-spacing:.13em;padding:3px 8px;border-radius:4px;animation:bl 1.1s ease-in-out 5}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.35}}
+.sk{margin-top:11px;background:rgba(0,0,0,.03);border:1px solid var(--pl);border-radius:6px;padding:9px}
+.sk svg{width:100%;height:auto;display:block}
+.wait{text-align:center;padding:28px 16px;border:1px dashed var(--ln2);border-radius:var(--r2);
+ font-family:var(--fM);font-size:12px;color:var(--dm);letter-spacing:.13em;text-transform:uppercase}
 
-.notes{padding:0 18px 14px}
-.notes textarea{
-  width:100%;min-height:62px;resize:vertical;padding:11px 13px;background:var(--bg2);
-  border:1px solid var(--line);border-radius:var(--radius-sm);font-family:var(--fMono);
-  font-size:12.5px;color:var(--txt)
-}
-.notes textarea:focus{outline:none;border-color:var(--accent2)}
-.notes label{font-family:var(--fMono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px}
+.sp{display:flex;gap:12px;padding:12px 14px;border:1px solid var(--ln2);border-radius:var(--r2);background:var(--bg2)}
+.sp .av{background:var(--pn2);color:var(--mu);border:1px solid var(--ln2)}
+.sp .nm{font-weight:600;font-size:14px}
+.sp .rl{font-size:11.5px;color:var(--mu);font-family:var(--fM)}
+.sp .bi{font-size:12.5px;color:var(--mu);margin-top:5px;line-height:1.55}
+.dos{font-size:13.5px;color:var(--mu);line-height:1.7}
+.dos h4{font-family:var(--fM);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);margin:16px 0 7px}
+.dos h4:first-child{margin-top:0}
+.dos b{color:var(--tx)}
 
-.lane-foot{padding:15px 18px;border-top:1px solid var(--line);background:var(--panel2);margin-top:auto}
-.btn-accuse{width:100%;background:var(--accent);border-color:var(--accent);color:#fff}
-.btn-accuse:hover{background:var(--accentSoft);border-color:var(--accentSoft)}
+.nts{padding:0 18px 14px}
+.nts label{font-family:var(--fM);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dm);display:block;margin-bottom:6px}
+.nts textarea{width:100%;min-height:60px;resize:vertical;padding:11px 13px;background:var(--bg2);border:1px solid var(--ln);
+ border-radius:var(--r2);font-family:var(--fM);font-size:12.5px}
+.nts textarea:focus{outline:none;border-color:var(--ac2)}
+.lf{padding:14px 18px;border-top:1px solid var(--ln);background:var(--pn2);margin-top:auto}
+.acc-btn{width:100%;background:var(--ac);border-color:var(--ac);color:#fff}
+.acc-btn:hover{background:var(--acs);border-color:var(--acs)}
+.vbox{padding:16px 18px;border-top:1px solid var(--ln)}
+.vbox.win{background:color-mix(in srgb,var(--ok) 13%,transparent);border-top-color:var(--ok)}
+.vbox.half{background:color-mix(in srgb,var(--wn) 13%,transparent);border-top-color:var(--wn)}
+.vbox.lose{background:color-mix(in srgb,var(--ac) 11%,transparent);border-top-color:var(--ac)}
+.vbox h4{font-family:var(--fM);font-size:13px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.vbox.win h4{color:var(--ok)}.vbox.half h4{color:var(--wn)}.vbox.lose h4{color:var(--ac)}
+.vbox p{font-size:13.5px;color:var(--mu);margin-bottom:11px}
 
-.verdictbox{
-  padding:17px 18px;border-top:1px solid var(--line);animation:fadeUp .5s var(--ease)
-}
-.verdictbox.win{background:color-mix(in srgb,var(--ok) 13%,transparent);border-top-color:var(--ok)}
-.verdictbox.lose{background:color-mix(in srgb,var(--accent) 11%,transparent);border-top-color:var(--accent)}
-.verdictbox h4{font-family:var(--fMono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
-.verdictbox.win h4{color:var(--ok)} .verdictbox.lose h4{color:var(--accent)}
-.verdictbox p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
-
-/* ---------- MODAL ---------- */
-.overlay{
-  position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:18px;
-  background:rgba(0,0,0,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)
-}
-.overlay.on{display:grid;animation:fadeIn .3s}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.modal{
-  background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);
-  max-width:600px;width:100%;max-height:92dvh;overflow-y:auto;box-shadow:var(--shadow);
-  animation:pop .42s var(--ease)
-}
+/* ---- MODAL ---- */
+.ov{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:16px;background:rgba(0,0,0,.8);
+ backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.ov.on{display:grid;animation:fi .3s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.md{background:var(--pn);border:1px solid var(--ln2);border-radius:var(--r);max-width:640px;width:100%;max-height:92dvh;
+ overflow-y:auto;box-shadow:var(--sh);animation:pop .42s var(--e)}
 @keyframes pop{from{opacity:0;transform:scale(.93) translateY(18px)}to{opacity:1;transform:none}}
-.modal-h{padding:22px 26px 16px;border-bottom:1px solid var(--line)}
-.modal-h h3{font-size:24px}
-.modal-b{padding:22px 26px}
-.modal-f{padding:16px 26px 22px;display:flex;gap:11px;justify-content:flex-end;flex-wrap:wrap}
+.mh{padding:20px 24px 14px;border-bottom:1px solid var(--ln)}
+.mh h3{font-size:23px}
+.mb{padding:20px 24px}
+.mf{padding:14px 24px 20px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 
-.suspects{display:grid;gap:9px}
-.susp{
-  display:flex;align-items:center;gap:14px;padding:13px 15px;border-radius:var(--radius-sm);
-  border:1px solid var(--line2);background:var(--bg2);text-align:left;transition:all .2s;width:100%
-}
-.susp:hover{border-color:var(--accent);transform:translateX(4px)}
-.susp.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
-.susp .av{
-  width:42px;height:42px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
-  background:var(--panel2);border:1px solid var(--line2);font-family:var(--fMono);font-size:15px;font-weight:700;color:var(--muted)
-}
-.susp.sel .av{background:var(--accent);color:#fff;border-color:var(--accent)}
-.susp .nm{font-weight:600;font-size:14.5px}
-.susp .rl{font-size:12px;color:var(--muted);font-family:var(--fMono)}
-.susp[disabled]{opacity:.35;pointer-events:none;text-decoration:line-through}
+.arow{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:var(--r2);border:1px solid var(--ln2);
+ background:var(--bg2);width:100%;text-align:left;transition:all .2s;margin-bottom:9px}
+.arow:hover{border-color:var(--ac)}
+.arow.t{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.arow.h{border-color:var(--wn);background:color-mix(in srgb,var(--wn) 14%,transparent)}
+.arow .nm{font-weight:600;font-size:14px}
+.arow .rl{font-size:11.5px;color:var(--mu);font-family:var(--fM)}
+.rolebadge{margin-left:auto;font-family:var(--fM);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+ padding:5px 10px;border-radius:99px;border:1px solid var(--ln2);color:var(--dm);white-space:nowrap;flex-shrink:0}
+.arow.t .rolebadge{background:var(--ac);color:#fff;border-color:var(--ac)}
+.arow.h .rolebadge{background:var(--wn);color:#1a1a1a;border-color:var(--wn)}
+.cdn{text-align:center;padding:44px 20px}
+.cdn .n{font-family:var(--fM);font-size:96px;font-weight:700;line-height:1;color:var(--ac);animation:cp 1s var(--e) infinite;font-variant-numeric:tabular-nums}
+@keyframes cp{0%{transform:scale(.78);opacity:.35}55%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:.85}}
+.cdn .l{font-family:var(--fM);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--mu);margin-top:16px}
+.ricon{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:3px solid;animation:pop .5s var(--e)}
+.ricon svg{width:36px;height:36px;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ricon.ok{border-color:var(--ok);color:var(--ok)}.ricon.no{border-color:var(--ac);color:var(--ac)}.ricon.hf{border-color:var(--wn);color:var(--wn)}
 
-.countdown{text-align:center;padding:46px 20px}
-.countdown .num{
-  font-family:var(--fMono);font-size:100px;font-weight:700;line-height:1;color:var(--accent);
-  animation:cdPulse 1s var(--ease) infinite;font-variant-numeric:tabular-nums
-}
-@keyframes cdPulse{0%{transform:scale(.78);opacity:.35}55%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:.85}}
-.countdown .lbl{font-family:var(--fMono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:18px}
-
-.result-icon{
-  width:78px;height:78px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;
-  border:3px solid;animation:pop .5s var(--ease)
-}
-.result-icon svg{width:38px;height:38px;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.result-icon.ok{border-color:var(--ok);color:var(--ok)}
-.result-icon.no{border-color:var(--accent);color:var(--accent)}
-.result-icon.half{border-color:var(--warn);color:var(--warn)}
-
-/* ---------- ENDSCREEN ---------- */
-.trophy{text-align:center;padding:30px 0 10px}
-.trophy .win-name{font-family:var(--fTitle);font-size:clamp(34px,7vw,66px);color:var(--accent);line-height:1.05}
-.final-score{display:flex;justify-content:center;gap:clamp(16px,5vw,60px);margin:26px 0 8px;flex-wrap:wrap}
+/* ---- ENDE ---- */
+.trophy{text-align:center;padding:26px 0 8px}
+.trophy .wn{font-family:var(--fT);font-size:clamp(32px,7vw,64px);color:var(--ac);line-height:1.05}
+.fsc{display:flex;justify-content:center;gap:clamp(16px,5vw,60px);margin:24px 0 8px;flex-wrap:wrap}
 .fs{text-align:center}
-.fs .v{font-family:var(--fMono);font-size:clamp(38px,8vw,64px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.fs .k{font-family:var(--fMono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:7px}
-.fs.w .v{color:var(--accent)}
-.solution{
-  background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
-  border-radius:var(--radius);padding:22px 24px;margin-bottom:16px
-}
-.solution h4{font-size:20px;margin-bottom:5px}
-.solution .who-did{font-family:var(--fMono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
-.solution p{font-size:14px;color:var(--muted);margin-bottom:10px}
-.solution .verdict-line{
-  font-family:var(--fMono);font-size:12.5px;padding:11px 14px;background:var(--bg2);
-  border-radius:var(--radius-sm);margin-top:12px;color:var(--txt)
-}
-.srclist{list-style:none;font-size:12.5px;display:grid;gap:6px;margin-top:10px}
-.srclist a{color:var(--accent2);text-decoration:none;border-bottom:1px solid transparent}
-.srclist a:hover{border-bottom-color:var(--accent2)}
-.srclist li::before{content:"▸ ";color:var(--dim)}
-
-.toast{
-  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120px);
-  background:var(--panel);border:1px solid var(--accent);border-radius:99px;padding:12px 24px;
-  font-family:var(--fMono);font-size:12.5px;letter-spacing:.1em;z-index:300;
-  box-shadow:var(--shadow);transition:transform .45s var(--ease);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis
-}
+.fs .v{font-family:var(--fM);font-size:clamp(36px,8vw,62px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.fs .k{font-family:var(--fM);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-top:6px}
+.fs.w .v{color:var(--ac)}
+.sol{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:var(--r);padding:22px 24px;margin-bottom:16px}
+.sol h4{font-size:20px;margin-bottom:5px}
+.sol .wd{font-family:var(--fM);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:10px}
+.sol p{font-size:14px;color:var(--mu);margin-bottom:10px}
+.sol .vl{font-family:var(--fM);font-size:12.5px;padding:11px 14px;background:var(--bg2);border-radius:var(--r2);margin-top:12px}
+.lnks{list-style:none;font-size:13px;display:grid;gap:7px;margin-top:10px}
+.lnks a{text-decoration:none;border-bottom:1px solid transparent}
+.lnks a:hover{border-bottom-color:var(--ac2)}
+.lk{display:inline-block;font-family:var(--fM);font-size:9px;letter-spacing:.13em;text-transform:uppercase;
+ padding:2px 7px;border-radius:4px;border:1px solid var(--ln2);color:var(--dm);margin-right:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--pn);
+ border:1px solid var(--ac);border-radius:99px;padding:12px 22px;font-family:var(--fM);font-size:12.5px;
+ letter-spacing:.08em;z-index:300;box-shadow:var(--sh);transition:transform .45s var(--e);max-width:92vw}
 .toast.on{transform:translateX(-50%) translateY(0)}
+.veil{position:fixed;inset:0;z-index:150;display:none;place-items:center;background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
+.veil.on{display:grid}
+.veil div{text-align:center;font-family:var(--fM)}
+.veil .big{font-size:clamp(32px,8vw,60px);letter-spacing:.2em;color:var(--ac)}
+footer.lg{border-top:1px solid var(--ln);margin-top:36px;padding:20px 0;font-size:11.5px;color:var(--dm);text-align:center;line-height:1.7}
+.codebox{font-family:var(--fM);font-size:clamp(38px,9vw,64px);font-weight:700;letter-spacing:.22em;color:var(--ac2);
+ text-align:center;padding:20px;border:2px dashed var(--ln2);border-radius:var(--r);margin:14px 0}
 
-.paused-veil{
-  position:fixed;inset:0;z-index:150;display:none;place-items:center;background:rgba(0,0,0,.8);
-  backdrop-filter:blur(6px)
+@media (max-width:920px){
+  .board,.modes{grid-template-columns:1fr}
+  .pane{max-height:none}
+  .sc-wrap{width:100%;margin-left:0;justify-content:space-between}
+  .cases{grid-template-columns:1fr}
+  .tbar{flex-wrap:wrap}
+  .wrap{padding:12px}
+  .lined p{font-size:13.5px}
 }
-.paused-veil.on{display:grid}
-.paused-veil div{text-align:center;font-family:var(--fMono)}
-.paused-veil .big{font-size:clamp(34px,8vw,64px);letter-spacing:.2em;color:var(--accent)}
-
-footer.legal{
-  border-top:1px solid var(--line);margin-top:38px;padding:22px 0;
-  font-size:11.5px;color:var(--dim);text-align:center;line-height:1.7
-}
-
-/* ---------- RESPONSIVE ---------- */
-@media (max-width:900px){
-  .board,.brief-grid{grid-template-columns:1fr}
-  .deck{max-height:none}
-  .score{width:100%;margin-left:0;justify-content:space-between}
-  .gh-in{gap:10px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-@media print{body::before,body::after,.gh{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
-<!-- ============ 1. LANDING ============ -->
-<section class="screen on" id="s-landing">
-  <div class="hero">
-    <div class="hero-in">
-      <div class="seal">
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <path d="M50 12 L84 32 v25 c0 19-14 30-34 37C30 87 16 76 16 57V32z" fill="none" stroke="var(--accent)" stroke-width="5"/>
-          <circle cx="50" cy="52" r="8" fill="var(--accent)"/>
-          <path d="M50 60 v14" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="kicker">Mord-Mystery-Turnier · Zwei Spieler · Zwei Akten</div>
-      <h1>Aktenzeichen<em>Ungelöst</em></h1>
-      <p class="lede">
-        Zwei reale, gerichtlich abgeschlossene Kriminalfälle. In festen Intervallen fällt ein neuer Hinweis.
-        Wer den Täter zuerst benennt, gewinnt den Punkt — wer zu früh rät, verliert die Akte.
-      </p>
-      <div class="warnbox">
-        <strong>Hinweis zum Inhalt</strong>
-        Beide Fälle sind real und beruhen ausschließlich auf öffentlichen Gerichts- und Presseinformationen.
-        Sie schildern Tötungsdelikte, darunter einen Femizid nach häuslicher Gewalt. Empfohlen ab 16 Jahren.
-        Wer selbst von häuslicher Gewalt betroffen ist, findet beim Hilfetelefon „Gewalt gegen Frauen“
-        unter <b>116 016</b> rund um die Uhr kostenlose Beratung.
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary btn-lg" onclick="go('setup')">Turnier vorbereiten</button>
-        <button class="btn btn-lg btn-ghost" onclick="go('rules')">Spielregeln</button>
-      </div>
-      <div class="rule"></div>
-      <p class="mono" style="font-size:11px;letter-spacing:.2em;color:var(--dim)">
-        OFFLINE SPIELBAR · KEINE DATEN VERLASSEN DIESES GERÄT
-      </p>
-    </div>
+<!-- 1 · START -->
+<section class="screen on" id="s-home"><div class="hero"><div style="max-width:860px;width:100%">
+  <div class="seal"><svg viewBox="0 0 100 100"><path d="M50 12 L84 32 v25 c0 19-14 30-34 37C30 87 16 76 16 57V32z" fill="none" stroke="var(--ac)" stroke-width="5"/><circle cx="50" cy="52" r="8" fill="var(--ac)"/><path d="M50 60 v14" stroke="var(--ac)" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <div class="kick">Mord-Mystery-Turnier · Reale Fälle · Echte Urteile</div>
+  <h1>Aktenzeichen<em>Ungelöst</em></h1>
+  <p class="lede">Jeder bekommt eine eigene Akte. Hinweis für Hinweis rückt die Wahrheit näher.
+    Wer den Täter zuerst benennt, gewinnt den Punkt — wer zu früh rät, verliert die Akte.</p>
+  <div class="warn"><b>Hinweis zum Inhalt</b>
+    Alle Fälle sind real und beruhen ausschließlich auf öffentlichen Gerichts- und Presseinformationen.
+    Sie schildern Tötungsdelikte, darunter Taten an Frauen und Jugendlichen. Empfohlen ab 16 Jahren.
+    Wer selbst von häuslicher Gewalt betroffen ist, erreicht das Hilfetelefon „Gewalt gegen Frauen“ rund um die Uhr unter <b style="display:inline">116 016</b>.</div>
+  <div class="row row-c">
+    <button class="btn btn-p btn-lg" onclick="go('mode')">Turnier starten</button>
+    <button class="btn btn-lg btn-g" onclick="go('rules')">Spielregeln</button>
   </div>
-</section>
+  <div class="rule"></div>
+  <p class="mo" style="font-size:11px;letter-spacing:.18em;color:var(--dm)" id="homeStat">OFFLINE SPIELBAR · KEINE DATEN VERLASSEN DIESES GERÄT</p>
+</div></div></section>
 
-<!-- ============ 2. REGELN ============ -->
-<section class="screen" id="s-rules">
-  <div class="wrap narrow">
-    <div class="kicker">Reglement</div>
-    <h1 style="font-size:clamp(30px,5vw,48px);margin:8px 0 22px">So läuft das Turnier</h1>
-    <div class="card" style="display:grid;gap:20px">
-      <div><h3 style="font-size:18px;color:var(--accent);margin-bottom:5px">1 · Die Auslosung</h3>
-        <p class="muted" style="font-size:14.5px">Jeder Spieler bekommt eine eigene Akte. Beide Fälle laufen gleichzeitig und völlig unabhängig voneinander — ihr sitzt nebeneinander, aber ermittelt getrennt.</p></div>
-      <div><h3 style="font-size:18px;color:var(--accent);margin-bottom:5px">2 · Das Briefing</h3>
-        <p class="muted" style="font-size:14.5px">Zu Beginn habt ihr gemeinsam Zeit, eure Fallakte zu lesen. Die Uhren stehen still, bis beide bereit sind.</p></div>
-      <div><h3 style="font-size:18px;color:var(--accent);margin-bottom:5px">3 · Die Hinweise</h3>
-        <p class="muted" style="font-size:14.5px">Danach fällt in festen Intervallen ein neuer Hinweis: Tatortbericht, Rechtsmedizin, Zeugenaussage, Aktenauszug, Verhörprotokoll. Ältere Hinweise bleiben jederzeit nachlesbar.</p></div>
-      <div><h3 style="font-size:18px;color:var(--accent);margin-bottom:5px">4 · Die Anklage</h3>
-        <p class="muted" style="font-size:14.5px">Jederzeit — auch nach dem ersten Hinweis — darfst du eine Person beschuldigen. <b style="color:var(--ok)">Richtig:</b> ein Punkt, Fall geschlossen. <b style="color:var(--accent)">Falsch:</b> kein Punkt, deine Ermittlung ist beendet. Der Gegner spielt in Ruhe weiter.</p></div>
-      <div><h3 style="font-size:18px;color:var(--accent);margin-bottom:5px">5 · Der Teiltreffer</h3>
-        <p class="muted" style="font-size:14.5px">In einem der Fälle wurden mehrere Personen verurteilt. Wer einen Mitverurteilten benennt, bekommt einen halben Punkt und darf weitersuchen. Wer die Hauptperson gar nicht kennt, verliert alles.</p></div>
-      <div><h3 style="font-size:18px;color:var(--accent);margin-bottom:5px">6 · Der Sieg</h3>
-        <p class="muted" style="font-size:14.5px">Sind beide Akten geschlossen, endet die Runde. Bei Gleichstand gewinnt, wer den Fall mit weniger Hinweisen geknackt hat.</p></div>
-    </div>
-    <div class="btn-row" style="margin-top:24px;justify-content:flex-start">
-      <button class="btn btn-primary" onclick="go('setup')">Weiter zur Vorbereitung</button>
-      <button class="btn btn-ghost" onclick="go('landing')">Zurück</button>
-    </div>
-    <footer class="legal">Alle Angaben stammen aus öffentlichen Pressemitteilungen der Gerichte und aus Medienberichten. Quellen werden am Ende jeder Runde vollständig genannt.</footer>
+<!-- 2 · REGELN -->
+<section class="screen" id="s-rules"><div class="wrap narrow">
+  <div class="kick">Reglement</div>
+  <h1 style="font-size:clamp(28px,5vw,46px);margin:8px 0 20px">So läuft das Turnier</h1>
+  <div class="card grid" id="rulesBox"></div>
+  <div class="row" style="margin-top:22px"><button class="btn btn-p" onclick="go('mode')">Weiter</button>
+    <button class="btn btn-g" onclick="go('home')">Zurück</button></div>
+  <footer class="lg">Alle Angaben stammen aus öffentlichen Pressemitteilungen der Gerichte und aus Medienberichten. Jeder Hinweis nennt seine Quelle, jeder Fall endet mit der vollständigen Linkliste.</footer>
+</div></section>
+
+<!-- 3 · MODUS -->
+<section class="screen" id="s-mode"><div class="wrap narrow">
+  <div class="kick">Schritt 1 von 4</div>
+  <h1 style="font-size:clamp(28px,5vw,46px);margin:8px 0 8px">Wie spielt ihr?</h1>
+  <p class="mu" style="margin-bottom:22px">Beides funktioniert. Zwei Geräte sind bequemer — dann sieht niemand die Akte des anderen.</p>
+  <div class="modes">
+    <button class="mode" onclick="pickMode('solo')">
+      <span class="ic">🖥️</span><h3>Ein Gerät</h3>
+      <p>Ihr sitzt vor einem Bildschirm, links die eine Akte, rechts die andere. Funktioniert komplett offline, ohne Internet.</p></button>
+    <button class="mode" onclick="pickMode('room')">
+      <span class="ic">📱</span><h3>Zwei Handys</h3>
+      <p>Einer eröffnet einen Raum und bekommt einen Code, der andere tritt bei. Jeder sieht nur seine eigene Akte, Timer und Punkte laufen synchron.</p></button>
   </div>
-</section>
+  <div class="row" style="margin-top:22px"><button class="btn btn-g" onclick="go('home')">Zurück</button></div>
+</div></section>
 
-<!-- ============ 3. SETUP ============ -->
-<section class="screen" id="s-setup">
-  <div class="wrap narrow">
-    <div class="kicker">Vorbereitung</div>
-    <h1 style="font-size:clamp(30px,5vw,48px);margin:8px 0 22px">Turnier einrichten</h1>
-    <div class="card setup-grid">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" id="nameGrid">
-        <div class="field">
-          <label>Spieler 1 · Akte I</label>
-          <input class="input" id="n1" value="Spieler 1" maxlength="18" autocomplete="off">
-        </div>
-        <div class="field">
-          <label>Spieler 2 · Akte II</label>
-          <input class="input" id="n2" value="Spieler 2" maxlength="18" autocomplete="off">
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Anzahl Hinweise pro Fall</label>
-        <div class="slider-row">
-          <input type="range" id="rClues" min="3" max="8" step="1" value="6">
-          <span class="slider-val" id="vClues">6 Hinweise</span>
-        </div>
-        <span class="hint">Empfehlung: 6 — davor sind beide Fälle noch echt offen, danach wird es eindeutig.</span>
-      </div>
-
-      <div class="field">
-        <label>Lesezeit für das Briefing</label>
-        <div class="slider-row">
-          <input type="range" id="rIntro" min="1" max="8" step="1" value="4">
-          <span class="slider-val" id="vIntro">4 Minuten</span>
-        </div>
-        <span class="hint">Empfehlung: 4 — die Akten sind kompakt, aber dicht.</span>
-      </div>
-
-      <div class="field">
-        <label>Abstand zwischen den Hinweisen</label>
-        <div class="slider-row">
-          <input type="range" id="rGap" min="1" max="8" step="1" value="4">
-          <span class="slider-val" id="vGap">4 Minuten</span>
-        </div>
-        <span class="hint">Empfehlung: 4 — genug Zeit zum Diskutieren, ohne Leerlauf.</span>
-      </div>
-
-      <div class="field">
-        <label>Optik</label>
-        <div class="theme-picker" id="themePicker">
-          <button class="theme-dot sel" data-t="noir"><i style="background:#c1121f"></i>Dark Noir</button>
-          <button class="theme-dot" data-t="clean"><i style="background:#2557d6"></i>Klar &amp; Hell</button>
-          <button class="theme-dot" data-t="retro"><i style="background:#8c3b1e"></i>Retro-Akte</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Ton</label>
-        <div class="theme-picker">
-          <button class="theme-dot sel" id="sndBtn" onclick="toggleSound()"><i style="background:var(--ok)"></i><span id="sndLbl">Signaltöne an</span></button>
-        </div>
-      </div>
-
-      <div class="est" id="estBox"></div>
-    </div>
-    <div class="btn-row" style="margin-top:24px;justify-content:flex-start">
-      <button class="btn btn-primary btn-lg" onclick="startBriefing()">Akten öffnen</button>
-      <button class="btn btn-ghost" onclick="go('landing')">Zurück</button>
-    </div>
-    <div style="height:40px"></div>
+<!-- 4 · RAUM -->
+<section class="screen" id="s-room"><div class="wrap narrow">
+  <div class="kick">Zwei Geräte</div>
+  <h1 style="font-size:clamp(28px,5vw,46px);margin:8px 0 20px">Raum eröffnen oder beitreten</h1>
+  <div class="card grid">
+    <div class="fld"><label>Dein Name</label><input class="inp" id="rName" maxlength="18" placeholder="z.B. Basti" autocomplete="off"></div>
+    <div class="row"><button class="btn btn-p" style="flex:1" onclick="hostRoom()">Neuen Raum eröffnen</button></div>
+    <div class="rule" style="margin:6px 0"></div>
+    <div class="fld"><label>Oder mit Code beitreten</label>
+      <input class="inp" id="rCode" maxlength="4" placeholder="ABCD" autocomplete="off"
+        style="text-transform:uppercase;font-family:var(--fM);letter-spacing:.3em;text-align:center;font-size:24px"></div>
+    <div class="row"><button class="btn" style="flex:1" onclick="joinRoom()">Raum beitreten</button></div>
+    <div class="est" id="roomMsg">Beide Geräte brauchen Internet. Der Code gilt 12 Stunden.</div>
   </div>
-</section>
+  <div class="row" style="margin-top:22px"><button class="btn btn-g" onclick="go('mode')">Zurück</button></div>
+</div></section>
 
-<!-- ============ 4. BRIEFING ============ -->
-<section class="screen" id="s-brief">
-  <div class="wrap">
-    <div style="text-align:center">
-      <div class="kicker">Aktenlage · Lest euren Fall</div>
-      <div class="bigclock">
-        <div class="t" id="briefClock">04:00</div>
-        <div class="l">bis der erste Hinweis fällt</div>
-      </div>
+<!-- 5 · FALLAUSWAHL -->
+<section class="screen" id="s-pick"><div class="wrap">
+  <div class="kick" id="pickKick">Schritt 2 von 4</div>
+  <h1 style="font-size:clamp(28px,5vw,46px);margin:8px 0 6px" id="pickTitle">Wählt eure Fälle</h1>
+  <p class="mu" style="margin-bottom:22px" id="pickSub">Jeder Spieler bearbeitet einen eigenen Fall. Wählt zwei verschiedene.</p>
+  <div class="cases" id="caseGrid"></div>
+  <div class="selbar" id="selBar"></div>
+</div></section>
+
+<!-- 6 · EINSTELLUNGEN -->
+<section class="screen" id="s-setup"><div class="wrap narrow">
+  <div class="kick">Schritt 3 von 4</div>
+  <h1 style="font-size:clamp(28px,5vw,46px);margin:8px 0 20px">Feineinstellung</h1>
+  <div class="card grid">
+    <div id="nameGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="fld"><label id="l1">Spieler 1</label><input class="inp" id="n1" value="Spieler 1" maxlength="18" autocomplete="off"></div>
+      <div class="fld"><label id="l2">Spieler 2</label><input class="inp" id="n2" value="Spieler 2" maxlength="18" autocomplete="off"></div>
     </div>
-    <div class="brief-grid" id="briefGrid"></div>
-    <div class="btn-row" style="margin-top:28px">
-      <button class="btn btn-primary btn-lg" onclick="startGame()">Wir sind bereit — Ermittlung starten</button>
-    </div>
-    <footer class="legal">
-      Die Darstellung folgt den Feststellungen der Gerichte. Beteiligte werden nur so benannt,
-      wie es in der öffentlichen Berichterstattung geschehen ist.
-    </footer>
+    <div class="fld"><label>Anzahl Hinweise pro Fall</label>
+      <div class="sl"><input type="range" id="rClues" min="3" max="10" step="1" value="7"><span class="slv" id="vClues">7</span></div>
+      <span class="hint">Empfehlung 7 — davor bleibt echt Raum zum Raten, danach wird es eindeutig.</span></div>
+    <div class="fld"><label>Lesezeit für die Akte</label>
+      <div class="sl"><input type="range" id="rIntro" min="1" max="10" step="1" value="5"><span class="slv" id="vIntro">5 Min</span></div>
+      <span class="hint">Empfehlung 5 — Opferdossier und Verdächtigenliste wollen gelesen werden.</span></div>
+    <div class="fld"><label>Abstand zwischen den Hinweisen</label>
+      <div class="sl"><input type="range" id="rGap" min="1" max="8" step="1" value="4"><span class="slv" id="vGap">4 Min</span></div></div>
+    <div class="fld"><label>Skip-Regel</label>
+      <div class="chips" id="skipPick">
+        <button class="chip sel" data-s="free"><i style="background:var(--ok)"></i>Frei, ohne Strafe</button>
+        <button class="chip" data-s="cost"><i style="background:var(--wn)"></i>Kostet 0,1 Punkte</button>
+        <button class="chip" data-s="off"><i style="background:var(--ac)"></i>Kein Skip</button></div>
+      <span class="hint">Standard: unbegrenzt und ohne Strafe. Wer schneller lesen will, klickt sich durch.</span></div>
+    <div class="fld"><label>Optik</label>
+      <div class="chips" id="themePick">
+        <button class="chip sel" data-t="noir"><i style="background:#c1121f"></i>Dark Noir</button>
+        <button class="chip" data-t="clean"><i style="background:#2557d6"></i>Klar &amp; Hell</button>
+        <button class="chip" data-t="retro"><i style="background:#8c3b1e"></i>Retro-Akte</button></div></div>
+    <div class="fld"><label>Ton</label><div class="chips">
+      <button class="chip sel" id="sndBtn" onclick="toggleSound()"><i style="background:var(--ok)"></i><span id="sndLbl">Signaltöne an</span></button></div></div>
+    <div class="est" id="est"></div>
   </div>
-</section>
+  <div class="row" style="margin-top:22px"><button class="btn btn-p btn-lg" onclick="startBrief()">Akten öffnen</button>
+    <button class="btn btn-g" onclick="go('pick')">Zurück</button></div>
+  <div style="height:40px"></div>
+</div></section>
 
-<!-- ============ 5. SPIELBRETT ============ -->
+<!-- 7 · BRIEFING -->
+<section class="screen" id="s-brief"><div class="wrap">
+  <div style="text-align:center"><div class="kick">Schritt 4 von 4 · Lest eure Akte</div>
+    <div class="bigclock"><div class="t" id="bClock">05:00</div><div class="l">bis der erste Hinweis fällt</div></div></div>
+  <div id="briefGrid" style="display:grid;gap:20px"></div>
+  <div class="row row-c" style="margin-top:26px"><button class="btn btn-p btn-lg" id="readyBtn" onclick="beginPlay()">Wir sind bereit — Ermittlung starten</button></div>
+  <footer class="lg">Die Darstellung folgt den Feststellungen der Gerichte. Beteiligte werden nur so benannt, wie es in der öffentlichen Berichterstattung geschehen ist. Zu Unrecht Verdächtigte erscheinen ausschließlich mit ihrer Rolle.</footer>
+</div></section>
+
+<!-- 8 · SPIELBRETT -->
 <section class="screen" id="s-game">
-  <div class="gh">
-    <div class="gh-in">
-      <span class="gh-logo">Aktenzeichen</span>
-      <div class="score">
-        <span class="sc p1"><span class="n" id="sc1n">Spieler 1</span><span class="p" id="sc1p">0</span></span>
-        <span class="sc p2"><span class="n" id="sc2n">Spieler 2</span><span class="p" id="sc2p">0</span></span>
-        <span class="gh-tools">
-          <button class="icb" id="pauseBtn" onclick="togglePause()" title="Pause (Leertaste)" aria-label="Pause">
-            <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-          </button>
-          <button class="icb" onclick="cycleTheme()" title="Optik wechseln (T)" aria-label="Optik wechseln">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          </button>
-          <button class="icb" onclick="toggleFS()" title="Vollbild (F)" aria-label="Vollbild">
-            <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M16 21h3a2 2 0 002-2v-3M8 21H5a2 2 0 01-2-2v-3"/></svg>
-          </button>
-        </span>
-      </div>
-    </div>
-  </div>
+  <div class="gh"><div class="gh-in">
+    <span class="logo">Aktenzeichen</span>
+    <span class="roomtag" id="roomTag" style="display:none"></span>
+    <div class="sc-wrap">
+      <span class="sc a"><span class="n" id="sc1n">—</span><span class="p" id="sc1p">0</span></span>
+      <span class="sc b"><span class="n" id="sc2n">—</span><span class="p" id="sc2p">0</span></span>
+      <span style="display:flex;gap:6px">
+        <button class="icb" id="pauseBtn" onclick="togglePause()" title="Pause (Leertaste)"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+        <button class="icb" onclick="cycleTheme()" title="Optik (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button class="icb" onclick="toggleFS()" title="Vollbild (F)"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M16 21h3a2 2 0 002-2v-3M8 21H5a2 2 0 01-2-2v-3"/></svg></button>
+      </span></div></div></div>
   <div class="wrap"><div class="board" id="board"></div>
-    <footer class="legal">
-      Quellenbasiert · Bundesgerichtshof, Landgericht Dresden, LTO, Tagesspiegel, Radio Dresden ·
-      Vollständige Quellenangaben nach Rundenende
-    </footer>
-  </div>
+    <footer class="lg">Quellenbasiert · Jeder Hinweis ist verlinkt · Vollständige Quellenangaben nach Rundenende</footer></div>
 </section>
 
-<!-- ============ 6. ENDE ============ -->
-<section class="screen" id="s-end">
-  <div class="wrap narrow">
-    <div class="trophy">
-      <div class="kicker">Runde beendet</div>
-      <div class="win-name" id="winnerName">—</div>
-      <div class="final-score" id="finalScore"></div>
-    </div>
-    <div class="rule"></div>
-    <h2 style="font-size:26px;margin-bottom:16px">Die Auflösung</h2>
-    <div id="solutions"></div>
-    <div class="rule"></div>
-    <h2 style="font-size:20px;margin-bottom:10px">Quellen</h2>
-    <ul class="srclist" id="srcList"></ul>
-    <div class="btn-row" style="margin-top:30px;justify-content:flex-start">
-      <button class="btn btn-primary btn-lg" onclick="resetGame()">Neue Runde</button>
-      <button class="btn btn-ghost" onclick="go('landing')">Zum Start</button>
-    </div>
-    <footer class="legal">
-      Beide Verfahren sind gerichtlich abgeschlossen. Fall I ist seit dem 09.09.2025 rechtskräftig.
-      Fall II wurde am 13.05.2026 in erster Instanz entschieden; das Urteil war zum Zeitpunkt der
-      Erstellung noch nicht rechtskräftig — es gilt insoweit die Unschuldsvermutung bis zur Rechtskraft.
-      Dieses Spiel dient der Auseinandersetzung mit realer Strafjustiz, nicht der Unterhaltung auf Kosten
-      der Opfer und ihrer Angehörigen.
-    </footer>
-    <div style="height:40px"></div>
-  </div>
-</section>
+<!-- 9 · ENDE -->
+<section class="screen" id="s-end"><div class="wrap narrow">
+  <div class="trophy"><div class="kick">Runde beendet</div>
+    <div class="wn" id="winName">—</div><div class="fsc" id="finalSc"></div></div>
+  <div class="rule"></div>
+  <h2 style="font-size:25px;margin-bottom:14px">Die Auflösung</h2>
+  <div id="sols"></div>
+  <div class="row" style="margin-top:26px"><button class="btn btn-p btn-lg" onclick="againSame()">Neue Runde</button>
+    <button class="btn btn-g" onclick="location.reload()">Zum Start</button></div>
+  <footer class="lg">Alle dargestellten Verfahren sind gerichtlich entschieden. Wo ein Urteil noch nicht rechtskräftig ist, wird das ausdrücklich vermerkt — insoweit gilt die Unschuldsvermutung. Dieses Spiel dient der Auseinandersetzung mit realer Strafjustiz, nicht der Unterhaltung auf Kosten der Opfer und ihrer Angehörigen.</footer>
+  <div style="height:40px"></div>
+</div></section>
 
-<!-- ============ MODALS ============ -->
-<div class="overlay" id="ovAccuse"><div class="modal">
-  <div class="modal-h"><div class="kicker" id="accKick">Akte I</div><h3>Anklage erheben</h3></div>
-  <div class="modal-b">
-    <p class="muted" style="font-size:13.5px;margin-bottom:16px">
-      Wer hat die Tat begangen? Eine falsche Anklage beendet deine Ermittlung in diesem Fall.
-    </p>
-    <div class="suspects" id="suspList"></div>
+<!-- MODALS -->
+<div class="ov" id="ovAcc"><div class="md">
+  <div class="mh"><div class="kick" id="accKick">Akte</div><h3>Anklage erheben</h3></div>
+  <div class="mb">
+    <p class="mu" style="font-size:13.5px;margin-bottom:14px" id="accHelp"></p>
+    <div id="accList"></div>
   </div>
-  <div class="modal-f">
-    <button class="btn btn-ghost btn-sm" onclick="closeAccuse()">Abbrechen</button>
-    <button class="btn btn-primary btn-sm" id="accConfirm" disabled onclick="fireAccusation()">Anklage erheben</button>
-  </div>
+  <div class="mf"><button class="btn btn-g btn-s" onclick="closeAcc()">Abbrechen</button>
+    <button class="btn btn-p btn-s" id="accGo" disabled onclick="fireAcc()">Anklage erheben</button></div>
 </div></div>
-
-<div class="overlay" id="ovCountdown"><div class="modal" style="max-width:420px">
-  <div class="countdown"><div class="num" id="cdNum">3</div><div class="lbl">Die Akte wird geprüft</div></div>
+<div class="ov" id="ovCd"><div class="md" style="max-width:400px"><div class="cdn"><div class="n" id="cdN">3</div><div class="l">Die Akte wird geprüft</div></div></div></div>
+<div class="ov" id="ovRes"><div class="md" style="max-width:540px">
+  <div class="mb" style="text-align:center;padding-top:30px"><div id="resIc"></div>
+    <h3 id="resT" style="font-size:26px;margin-bottom:10px">—</h3><p class="mu" id="resX" style="font-size:14.5px"></p></div>
+  <div class="mf" style="justify-content:center" id="resF"></div>
 </div></div>
-
-<div class="overlay" id="ovResult"><div class="modal" style="max-width:520px">
-  <div class="modal-b" style="text-align:center;padding-top:34px">
-    <div id="resIcon"></div>
-    <h3 id="resTitle" style="font-size:27px;margin-bottom:10px">—</h3>
-    <p class="muted" id="resText" style="font-size:14.5px"></p>
-  </div>
-  <div class="modal-f" style="justify-content:center" id="resFoot"></div>
-</div></div>
-
-<div class="paused-veil" id="pauseVeil" onclick="togglePause()">
-  <div><div class="big">PAUSE</div><div class="muted" style="margin-top:10px;letter-spacing:.14em;font-size:12px">Leertaste oder Klick zum Fortsetzen</div></div>
-</div>
-
+<div class="veil" id="veil" onclick="togglePause()"><div><div class="big">PAUSE</div>
+  <div class="mu" style="margin-top:8px;letter-spacing:.13em;font-size:12px">Leertaste oder Klick zum Fortsetzen</div></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="cases.js"></script>
 <script>
 "use strict";
-/* ============================================================================
-   FALLDATEN
-   Alle Angaben beruhen auf oeffentlichen Pressemitteilungen der Gerichte
-   (BGH Nr. 165/2025, LG Dresden via Gerichtssprecher) sowie auf der
-   Berichterstattung von LTO, Tagesspiegel und Radio Dresden.
-   Namen werden exakt in der Form wiedergegeben, in der sie oeffentlich
-   berichtet wurden (Fall II: Vorname + Initiale). In Fall I hat die deutsche
-   Presse keine Namen veroeffentlicht - dort stehen daher die Rollen.
-   ============================================================================ */
+/* ===================== AKTENZEICHEN — Engine ===================== */
+const SB = {
+  url: "https://etgttnbcgbbzpudueavj.supabase.co",
+  key: "sb_publishable_t_0TL8DIJN_GUzJJYzEdBQ_E3gY8Atw",
+  tbl: "mm_rooms"
+};
+const CASES = window.CASES || [];
 
-const CASES = [
-{
-  id: 1,
-  file: "Aktenzeichen 535 Ks 9/24",
-  title: "Die geschützte Wohnung",
-  place: "Berlin-Zehlendorf",
-  date: "28. August 2024, abends",
-  court: "Landgericht Berlin I",
-  tags: ["Berlin-Zehlendorf", "28.08.2024", "Messerangriff", "Nebenklage: 6 Angehörige"],
-  intro: [
-    "An einem Sommerabend im August 2024 wird vor einem Wohnhaus im Berliner Südwesten eine 36-jährige Frau angegriffen und stirbt noch am Tatort. Sie ist Mutter von vier Kindern.",
-    "Die Wohnung, vor der sie gefunden wird, ist keine gewöhnliche Adresse: Sie war geheim gehalten. Die Frau war erst wenige Monate zuvor aus Berlin-Neukölln hierher gezogen — mit ihren Kindern, unter Schutzmaßnahmen.",
-    "Mehrere Nachbarn werden Zeugen. Eine Passantin eilt herbei. Die Ermittler stehen vor der Frage, die sie in solchen Fällen immer zuerst stellen: War das eine Zufallstat — oder kannte die Frau ihren Angreifer?"
-  ],
-  suspects: [
-    { id:"ex",   name:"Der geschiedene Ehemann", role:"50 Jahre, seit 2022 geschieden", init:"E" },
-    { id:"unk",  name:"Ein unbekannter Täter",   role:"Raubüberfall oder Zufallstat",   init:"?" },
-    { id:"nb",   name:"Ein Nachbar aus dem Haus", role:"wurde auf den Vorfall aufmerksam", init:"N" },
-    { id:"zeug", name:"Die hinzugeeilte Zeugin", role:"beugte sich schützend über das Opfer", init:"Z" },
-    { id:"neu",  name:"Ein neuer Partner",       role:"aus dem Umfeld des Opfers",      init:"P" }
-  ],
-  correct: "ex",
-  clues: [
-    { cat:"tatort", label:"Tatort", title:"Abend des 28. August — Gehweg vor dem Haus",
-      text:"An einem Sommerabend wird vor einem Wohnhaus in Berlin-Zehlendorf eine 36-jährige Frau angegriffen und stirbt. Mehrere Anwohner waren auf den Vorfall aufmerksam geworden und hatten angekündigt, die Polizei zu rufen. Als Notärzte und Beamte eintreffen, ist der Tatverdächtige noch vor Ort — er wird am Tatort festgenommen und hat nicht versucht zu fliehen.",
-      src:"Tagesspiegel, 27.01.2025; BGH-Pressemitteilung Nr. 165/2025" },
-    { cat:"forensik", label:"Rechtsmedizin", title:"Drei Stiche — einer ins Herz",
-      text:"Die Obduktion ergibt drei wuchtige Messerstiche in die Brust. Ein Stich trifft das Herz und ist tödlich. Hinzu kommen Verletzungen aus den vorausgegangenen Schlägen sowie Spuren von Tritten gegen den Kopf. Ein Verletzungsbild, das nicht zu einem flüchtigen Überfall passt, sondern zu einer Gewalttat, die Zeit hatte.",
-      src:"Anklage der Staatsanwaltschaft Berlin; BGH Nr. 165/2025" },
-    { cat:"dokument", label:"Meldedaten", title:"Eine Adresse, die niemand kennen sollte",
-      text:"Die Getötete wohnte in einer geschützten Wohnung. Ihre Anschrift wurde bewusst geheim gehalten. Bis Anfang des Jahres hatte sie mit ihren vier Kindern in Berlin-Neukölln gelebt — diese Wohnung musste sie aufgeben. Wer so umzieht, flieht in der Regel nicht vor einem Unbekannten, sondern vor einer konkreten Person.",
-      src:"BGH-Pressemitteilung Nr. 165/2025",
-      sketch:`<svg viewBox="0 0 400 120"><g font-family="Courier New" font-size="9" fill="#5a5245"><rect x="14" y="34" width="86" height="52" fill="none" stroke="#8c8271" stroke-width="1.4"/><text x="24" y="26">WOHNUNG NEUKÖLLN</text><text x="24" y="64" font-size="8">aufgegeben nach</text><text x="24" y="75" font-size="8">Bedrohungen</text><path d="M108 60 h150" stroke="#b01e28" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M252 55 l8 5 -8 5" fill="#b01e28"/><text x="140" y="50" fill="#b01e28" font-size="8">UMZUG · GEHEIM</text><rect x="268" y="34" width="112" height="52" fill="none" stroke="#b01e28" stroke-width="1.8"/><text x="278" y="26" fill="#b01e28">SCHUTZWOHNUNG</text><text x="278" y="60" font-size="8">Zehlendorf</text><text x="278" y="72" font-size="8">4 Kinder</text><text x="278" y="103" font-size="8" fill="#b01e28">← Tatort 28.08.2024</text></g></svg>` },
-    { cat:"dokument", label:"Aktenauszug", title:"Vier Verfahren, drei Verurteilungen",
-      text:"Die Frau hatte sich 2020 von ihrem Mann getrennt und 2022 scheiden lassen. Ihr wurde das Sorgerecht für die vier gemeinsamen Kinder zugesprochen sowie die Ehewohnung zugewiesen. Sie erwirkte gegen ihren Ex-Mann mehrere Anordnungen nach dem Gewaltschutzgesetz. In drei getrennten Strafverfahren war er bereits zu Geldstrafen verurteilt worden: wegen Bedrohung, wegen Verstoßes gegen das Gewaltschutzgesetz und wegen Körperverletzung. Die letzte Schutzanordnung ignorierte er erneut.",
-      src:"BGH-Pressemitteilung Nr. 165/2025" },
-    { cat:"zeuge", label:"Zeugenaussage", title:"„Wir rufen die Polizei!“",
-      text:"Nachbarn werden auf einen Vorfall vor dem Haus aufmerksam: Ein Mann bringt die Frau gewaltsam zu Boden und schlägt unter Beleidigungen und Drohungen kraftvoll auf sie ein. Mehrere Anwohner rufen ihm zu, dass sie die Polizei alarmieren. Der Angriff hört nicht auf. Eine Zeugin läuft hinzu und beugt sich später schützend über die am Boden liegende Frau.",
-      quote:"Trotz verzweifelter Rufe von Nachbarn und einer herbeieilenden Zeugin ließ sich der Angeklagte nicht aufhalten.",
-      src:"Feststellungen des Landgerichts Berlin I, wiedergegeben in BGH Nr. 165/2025" },
-    { cat:"motiv", label:"Tatablauf", title:"Sie riss sich los — er holte sie ein",
-      text:"Nach Schlägen und Tritten gelingt es der Frau zunächst, sich aufzurappeln und wegzulaufen. Der Angreifer holt sie ein und attackiert sie ein zweites Mal. Erst dann kommt das Messer zum Einsatz. Das Gericht wird darin später den Punkt sehen, an dem aus Misshandlung ein Tötungsentschluss wurde: gefasst in dem Moment, als klar war, dass Zeugen die Polizei holen.",
-      src:"Anklageschrift, Tagesspiegel 27.01.2025" },
-    { cat:"verhoer", label:"Festnahme", title:"Was er den Beamten sagte",
-      text:"Der Festgenommene bestreitet nichts. Gegenüber den eintreffenden Notärzten und Polizeibeamten erklärt er, es sei sein gutes Recht gewesen, seine Ex-Frau zu töten. Bei der Festnahme fällt zudem der Satz, sie habe „nicht verdient zu leben“, es sei „um seine Ehre gegangen“.",
-      quote:"Sie habe nicht verdient zu leben, es sei um seine Ehre gegangen.",
-      src:"Anklage der Staatsanwaltschaft Berlin, zitiert im Tagesspiegel 27.01.2025" },
-    { cat:"prozess", label:"Prozess", title:"Anklage: Femizid — Verteidigung: kein Mordmerkmal",
-      text:"Die Staatsanwaltschaft nennt als Motiv „massive Eifersucht“ und „übersteigertes Besitzdenken“ und stuft die Tat als Femizid ein. Der Verteidiger kündigt zum Prozessauftakt an, sein Mandant werde die Tat nicht bestreiten — fraglich seien allein die Mordmerkmale; der Begriff Femizid treffe nicht zu. Die vier Kinder der Getöteten sowie ihre Eltern und Geschwister treten als Nebenkläger auf.",
-      src:"Tagesspiegel, 27.01.2025 (dpa)" }
-  ],
-  solution: {
-    who: "Der geschiedene Ehemann (50)",
-    text: "Das Landgericht Berlin I verurteilte den Mann am 26. Februar 2025 wegen Mordes aus niedrigen Beweggründen zu lebenslanger Freiheitsstrafe und stellte die besondere Schwere der Schuld fest — eine Entlassung nach 15 Jahren ist damit ausgeschlossen. Er hatte die Trennung, den Verlust des Sorgerechts für die vier Kinder und den Verlust der Ehewohnung nicht akzeptiert. Seine Ex-Frau sollte, so das Gericht, mit ihrem Leben dafür büßen.",
-    verdict: "LG Berlin I, Urteil v. 26.02.2025 — 535 Ks 9/24 · BGH, Beschluss v. 26.08.2025 — 5 StR 368/25: Revision verworfen. Seit 09.09.2025 rechtskräftig.",
-    quote: "Die Tat hatte „das Gepräge einer von einem absoluten Vernichtungswillen getragenen öffentlichen Hinrichtung“."
-  }
-},
-{
-  id: 2,
-  file: "Joggermord Klipphausen",
-  title: "Die tägliche Runde",
-  place: "Klipphausen-Ullendorf, Landkreis Meißen",
-  date: "27. September 2024, morgens",
-  court: "Landgericht Dresden",
-  tags: ["Klipphausen", "27.09.2024", "Geländewagen", "44 Verhandlungstage"],
-  intro: [
-    "An einem Freitagmorgen im September 2024 findet eine Joggerin auf einem Weg bei Klipphausen-Ullendorf einen leblosen Mann. Es ist ein 76-Jähriger, der hier fast täglich dieselbe Runde von rund fünf Kilometern lief — unweit seines eigenen Zuhauses.",
-    "Er ist Rechtsanwalt und ehemaliger Insolvenzverwalter mit eigener Kanzlei in Dresden. Vermögend. Ursprünglich stammt er aus Heidelberg. Seit 2022 ist er verheiratet.",
-    "Die Polizei geht zunächst von einem Verkehrsunfall mit Fahrerflucht aus. Ein Fahrzeug am frühen Morgen, ein Jogger am Straßenrand, niemand da. So sieht es aus. Es dauert nur wenige Tage, bis diese Version zerbricht."
-  ],
-  suspects: [
-    { id:"frau",  name:"Ramona B.", role:"52, die Ehefrau — verheiratet seit 2022", init:"R" },
-    { id:"haus",  name:"Claus T.",  role:"75, ehem. Hausmeister und Gärtner des Paares", init:"C" },
-    { id:"unfall",name:"Ein unbekannter Unfallfahrer", role:"Fahrerflucht am frühen Morgen", init:"?" },
-    { id:"schuld",name:"Ein früherer Insolvenzschuldner", role:"Geschäftsfeind aus der Kanzlei", init:"S" },
-    { id:"jog",   name:"Die Joggerin", role:"fand den Toten am Wegesrand", init:"J" },
-    { id:"erbe",  name:"Ein Angehöriger", role:"aus dem Familien- und Erbenkreis", init:"A" }
-  ],
-  correct: "frau",
-  partial: "haus",
-  clues: [
-    { cat:"tatort", label:"Tatort", title:"Ein Jogger am Straßenrand",
-      text:"Am Morgen des 27. September 2024 wird ein 76-jähriger Mann auf seiner täglichen Laufstrecke bei Klipphausen-Ullendorf tot aufgefunden — von einer anderen Joggerin, die kurz nach der Tat vorbeikommt. Eine weitere Läuferin war ihm rund zehn Minuten zuvor auf derselben Runde noch begegnet. Die Polizei nimmt zunächst einen Unfall mit Fahrerflucht an.",
-      src:"Radio Dresden, 02.06.2025" },
-    { cat:"dokument", label:"Opferprofil", title:"Der Mann, der Firmen abwickelte",
-      text:"Das Opfer ist Rechtsanwalt und ehemaliger Insolvenzverwalter mit eigener Kanzlei in Dresden, gebürtig aus Heidelberg. Vermögend. Ein Berufsbild, das über Jahrzehnte Gegner produziert: Insolvenzverwalter entscheiden über Firmen, Arbeitsplätze und Vermögen. Zugleich lief er seine Runde jeden Tag zur selben Zeit auf derselben Strecke — ein Mensch mit vorhersehbaren Gewohnheiten.",
-      src:"Radio Dresden, 02.06.2025 / 13.05.2026" },
-    { cat:"forensik", label:"Unfallanalytik", title:"Kein Unfall — eine Fahrspur",
-      text:"Die Rekonstruktion widerlegt die Unfallthese. Das Fahrzeug traf den Läufer mit 30 bis 40 km/h von hinten gezielt in die Beine. Der Körper wurde auf die Motorhaube geschleudert und fiel seitlich auf die Böschung. Der Wagen fuhr weiter über ihn hinweg, bis er im Straßengraben strandete. Beim Zurücksetzen rollte er ein zweites Mal über den Körper.",
-      src:"Staatsanwaltschaft Dresden, Anklagevortrag, Radio Dresden 02.06.2025",
-      sketch:`<svg viewBox="0 0 400 130"><g font-family="Courier New" font-size="8.5"><rect x="10" y="46" width="380" height="34" fill="rgba(0,0,0,.05)" stroke="#8c8271" stroke-width="1"/><path d="M10 63 h380" stroke="#8c8271" stroke-dasharray="12 9" stroke-width="1"/><circle cx="96" cy="63" r="5" fill="none" stroke="#2f2a22" stroke-width="1.6"/><text x="72" y="40" fill="#2f2a22">JOGGER →</text><path d="M24 63 h58" stroke="#b01e28" stroke-width="2"/><path d="M78 59 l7 4 -7 4" fill="#b01e28"/><text x="20" y="97" fill="#b01e28">1 · Aufprall von hinten, 30-40 km/h</text><path d="M104 63 h108" stroke="#b01e28" stroke-width="2" stroke-dasharray="4 3"/><text x="120" y="97" fill="#b01e28">2 · Überrollen</text><path d="M216 63 q22 0 30 18" stroke="#b01e28" stroke-width="2" fill="none"/><rect x="238" y="82" width="30" height="16" fill="none" stroke="#b01e28" stroke-width="1.6"/><text x="236" y="112" fill="#b01e28">3 · Graben</text><path d="M266 90 q46 -14 46 -27" stroke="#b01e28" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/><path d="M308 68 l4 -8 4 8" fill="#b01e28"/><text x="298" y="40" fill="#b01e28">4 · Zurücksetzen</text><text x="298" y="52" fill="#b01e28">erneut überrollt</text></g></svg>` },
-    { cat:"forensik", label:"Rechtsmedizin", title:"Das Verletzungsbild",
-      text:"Die Rechtsmedizin stellt Brüche mehrerer Rippen, eines Schulterblatts und von Halswirbeln sowie Verletzungen am Rumpf fest. Es ist kein Bild, das zu einem einzelnen Anstoß passt — es ist das Bild eines Fahrzeugs, das mehrfach über einen Körper gefahren ist. Die Nebenklage wird deshalb später zusätzlich das Mordmerkmal der grausamen Begehungsweise beantragen.",
-      src:"Radio Dresden, 02.06.2025" },
-    { cat:"dokument", label:"Fahrzeug", title:"Ein SUV ohne Kennzeichen — und ein Termin davor",
-      text:"Als Tatfahrzeug identifizieren die Ermittler einen silbernen Mercedes-Geländewagen ohne amtliches Kennzeichen. Er wurde kurz vor der Tat für 15.000 Euro beschafft — nicht zum Fahren, sondern für diesen einen Morgen. Entscheidend ist ein Detail aus den Werkstattunterlagen: Der Reparaturtermin in einer Dresdner Werkstatt war bereits vor der Tat vereinbart worden. Jemand wusste vorher, dass dieses Auto danach Schäden haben würde.",
-      src:"Anklagevortrag Staatsanwaltschaft Dresden, Radio Dresden 02.06.2025" },
-    { cat:"zeuge", label:"Umfeld", title:"Der Mann fürs Praktische",
-      text:"Der frühere Hausmeister, Handwerker und Gärtner des Ehepaars beschaffte das Fahrzeug im Auftrag, übergab es am Tatmorgen und brachte es anschließend in die Werkstatt. Für seine Hilfe erhielt er 5.000 Euro und den Wagen. Zugleich gab es zwischen ihm und dem Getöteten einen Rechtsstreit: Nach Darstellung der Verteidigung hatte dieser ihn wegen mangelhafter Handwerkerleistung auf Schadenersatz verklagt.",
-      src:"Radio Dresden, 02.06.2025" },
-    { cat:"verhoer", label:"Vernehmung", title:"Widersprüche innerhalb weniger Tage",
-      text:"Schon wenige Tage nach der Tat werden zwei Personen festgenommen — nicht wegen eines Geständnisses, sondern weil sich ihre Angaben gegenseitig widersprachen. Beide sitzen seither in Untersuchungshaft. Aus dem vermeintlichen Verkehrsunfall wird ein Mordverfahren.",
-      src:"Radio Dresden, 02.06.2025" },
-    { cat:"prozess", label:"Prozess", title:"Zwei Angeklagte, zwei Versionen",
-      text:"Zum Prozessauftakt am 2. Juni 2025 schweigt die Angeklagte selbst. Ihr Verteidiger erklärt für sie: Sie sei nachweislich nicht am Tatort gewesen, habe den Wagen nicht gefahren und auch kein Motiv — sie sei durch Immobilien, Aktien und Beteiligungen selbst vermögend und von ihrem Mann „großzügig ausgestattet“ gewesen. Schuld sei der Mitangeklagte. Die Staatsanwaltschaft hält dagegen: Habgier und Heimtücke; sie habe den Tod ihres Ehegatten herbeiführen wollen, um an dessen Erbe zu gelangen. Die Schwester des Getöteten tritt als Nebenklägerin auf und beantragt, die Angeklagte für erbunwürdig zu erklären.",
-      src:"Radio Dresden, 02.06.2025" }
-  ],
-  solution: {
-    who: "Ramona B. (52) — am Steuer. Claus T. (75) — als Mittäter verurteilt.",
-    text: "Nach 44 Hauptverhandlungstagen und einer umfangreichen Beweisaufnahme mit Sachverständigen aus Medizin, Unfallanalytik und Kriminaltechnik verurteilte das Landgericht Dresden am 13. Mai 2026 beide Angeklagten zu lebenslanger Freiheitsstrafe. Das Gericht sah es als erwiesen an, dass Ramona B. ihren Mann gezielt überfuhr, um an sein Erbe zu gelangen. Beim ehemaligen Hausmeister nahm die Kammer an, dass er in den Tatplan weitgehend eingeweiht war, ihn billigte und die Mordmerkmale erkannte — die Beschaffung des Fahrzeugs und der vorab vereinbarte Werkstatttermin galten als wesentliche Tatbeiträge.",
-    verdict: "LG Dresden, Urteil v. 13.05.2026: Mord (Habgier, Heimtücke) in Tateinheit mit gefährlichem Eingriff in den Straßenverkehr, lebenslang, besondere Schwere der Schuld — für beide Angeklagte. Das Urteil war zum Zeitpunkt der Verkündung noch nicht rechtskräftig.",
-    quote: "Die Kammer nahm einen direkten Tötungsvorsatz und die Mordmerkmale Habgier und Heimtücke an."
-  }
-}
-];
-
-const SOURCES = [
-  { t:"Bundesgerichtshof, Pressemitteilung Nr. 165/2025 vom 09.09.2025 — Beschluss 5 StR 368/25", u:"https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2025/2025165.html" },
-  { t:"Legal Tribune Online: „Femizid in Berlin-Zehlendorf: BGH bestätigt lebenslange Freiheitsstrafe“, 09.09.2025", u:"https://www.lto.de/recht/nachrichten/n/bgh-femizid-berlin-zehlendorf-lebenslange-haft" },
-  { t:"Der Tagesspiegel: „Femizid in Berlin-Zehlendorf: Frau traf Stich ins Herz“, 27.01.2025", u:"https://www.tagesspiegel.de/berlin/femizid-in-berlin-zehlendorf-frau-traf-stich-ins-herz--ex-mann-wegen-mordes-vor-gericht-13090762.html" },
-  { t:"Radio Dresden: „Ehemann beim Joggen überrollt — Witwe bestreitet Mord von Klipphausen“, 02.06.2025", u:"https://www.radiodresden.de/beitrag/ehemann-beim-joggen-ueberrollt-witwe-bestreitet-mord-von-klipphausen-868314/" },
-  { t:"Radio Dresden: „Lebenslange Haft im Joggermord-Prozess“, 13.05.2026", u:"https://www.radiodresden.de/beitrag/lebenslange-haft-im-joggermord-prozess-890474/" }
-];
-
-/* ============================================================================
-   ZUSTAND
-   ============================================================================ */
 const S = {
-  names: ["Spieler 1", "Spieler 2"],
-  clueCount: 6, introMin: 4, gapMin: 4,
-  sound: true, theme: "noir",
-  paused: false, running: false,
-  score: [0, 0],
-  lanes: [], briefLeft: 0, briefTimer: null, tick: null,
-  accuseLane: null, accusePick: null
+  mode:"solo", theme:"noir", sound:true, paused:false, running:false,
+  code:null, me:0, host:true, poll:null, tick:null, briefT:null, briefLeft:0,
+  cfg:{clues:7, intro:5, gap:4, skip:"free"},
+  players:[{name:"Spieler 1",caseId:null,score:0,ready:false},{name:"Spieler 2",caseId:null,score:0,ready:false}],
+  lanes:[null,null],
+  acc:{lane:null,roles:{}}
 };
+const newLane = () => ({revealed:0,nextAt:0,closed:false,status:null,partial:false,used:0,skips:0,notes:"",tab:"clues"});
 
-const $  = (s, r) => (r || document).querySelector(s);
-const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-const mmss = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
-const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const fmtPts = n => (n % 1 === 0 ? String(n) : String(n).replace(".", ","));
-const store = {
-  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
-};
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pts=n=>{n=Math.round(n*100)/100;return (n%1===0?String(n):String(n).replace(".",","))};
+const caseById=id=>CASES.find(c=>c.id===id);
+const now=()=>Date.now();
+const store={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-/* ---------- Navigation ---------- */
-function go(id){
-  $$(".screen").forEach(s => s.classList.remove("on"));
-  const el = $("#s-" + id); if (el) el.classList.add("on");
-  window.scrollTo({ top: 0, behavior: "instant" });
-}
+function go(id){$$(".screen").forEach(s=>s.classList.remove("on"));const e=$("#s-"+id);if(e)e.classList.add("on");window.scrollTo(0,0)}
 
-/* ---------- Ton (WebAudio, keine externen Dateien) ---------- */
-let AC = null;
-function beep(freq, dur, type, vol){
-  if (!S.sound) return;
-  try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    if (AC.state === "suspended") AC.resume();
-    const o = AC.createOscillator(), g = AC.createGain();
-    o.type = type || "sine"; o.frequency.value = freq;
-    g.gain.setValueAtTime(0, AC.currentTime);
-    g.gain.linearRampToValueAtTime(vol == null ? 0.09 : vol, AC.currentTime + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur);
-    o.connect(g); g.connect(AC.destination);
-    o.start(); o.stop(AC.currentTime + dur + 0.02);
-  } catch(e) {}
-}
-const sfxClue    = () => { beep(880, .16, "triangle", .07); setTimeout(() => beep(1320, .22, "triangle", .055), 130); };
-const sfxTickTock= () => beep(1500, .05, "square", .03);
-const sfxWin     = () => { [523,659,784,1047].forEach((f,i) => setTimeout(() => beep(f, .28, "sine", .08), i * 105)); };
-const sfxLose    = () => { [330,247,175].forEach((f,i) => setTimeout(() => beep(f, .34, "sawtooth", .06), i * 145)); };
-const sfxHalf    = () => { [523,784].forEach((f,i) => setTimeout(() => beep(f, .24, "sine", .07), i * 150)); };
-const sfxClick   = () => beep(600, .04, "square", .035);
-
-function toggleSound(){
-  S.sound = !S.sound;
-  $("#sndBtn").classList.toggle("sel", S.sound);
-  $("#sndLbl").textContent = S.sound ? "Signaltöne an" : "Signaltöne aus";
-  if (S.sound) sfxClick();
-}
+/* ---------- Ton ---------- */
+let AC=null;
+function beep(f,d,t,v){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=t||"sine";o.frequency.value=f;
+ g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(v==null?.09:v,AC.currentTime+.012);
+ g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d+.02)}catch(e){}}
+const sxClue=()=>{beep(880,.16,"triangle",.07);setTimeout(()=>beep(1320,.22,"triangle",.055),130)};
+const sxTick=()=>beep(1500,.05,"square",.03);
+const sxWin=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.28,"sine",.08),i*105));
+const sxLose=()=>[330,247,175].forEach((f,i)=>setTimeout(()=>beep(f,.34,"sawtooth",.06),i*145));
+const sxHalf=()=>[523,784].forEach((f,i)=>setTimeout(()=>beep(f,.24,"sine",.07),i*150));
+const sxClick=()=>beep(600,.04,"square",.035);
+function toggleSound(){S.sound=!S.sound;$("#sndBtn").classList.toggle("sel",S.sound);
+ $("#sndLbl").textContent=S.sound?"Signaltöne an":"Signaltöne aus";if(S.sound)sxClick()}
 
 /* ---------- Optik ---------- */
-function setTheme(t){
-  S.theme = t;
-  document.documentElement.setAttribute("data-theme", t);
-  $$("#themePicker .theme-dot").forEach(b => b.classList.toggle("sel", b.dataset.t === t));
-  const meta = $('meta[name=theme-color]');
-  if (meta) meta.setAttribute("content", t === "noir" ? "#0a0b0d" : t === "clean" ? "#f3f5f8" : "#e8dcc2");
-  store.set("akt_theme", t);
-}
-function cycleTheme(){
-  const order = ["noir", "clean", "retro"];
-  setTheme(order[(order.indexOf(S.theme) + 1) % order.length]);
-  toast("Optik: " + { noir:"Dark Noir", clean:"Klar & Hell", retro:"Retro-Akte" }[S.theme]);
-}
-function toggleFS(){
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-  else document.exitFullscreen?.();
-}
-let toastT = null;
-function toast(msg){
-  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600);
-}
+function setTheme(t){S.theme=t;document.documentElement.setAttribute("data-theme",t);
+ $$("#themePick .chip").forEach(b=>b.classList.toggle("sel",b.dataset.t===t));
+ const m=$('meta[name=theme-color]');if(m)m.setAttribute("content",t==="noir"?"#0a0b0d":t==="clean"?"#f3f5f8":"#e8dcc2");store.s("az_theme",t)}
+function cycleTheme(){const o=["noir","clean","retro"];setTheme(o[(o.indexOf(S.theme)+1)%o.length]);
+ toast("Optik: "+{noir:"Dark Noir",clean:"Klar & Hell",retro:"Retro-Akte"}[S.theme])}
+function toggleFS(){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.()}
+let tT=null;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2600)}
 
-/* ---------- Setup ---------- */
-function syncSetup(){
-  S.clueCount = +$("#rClues").value;
-  S.introMin  = +$("#rIntro").value;
-  S.gapMin    = +$("#rGap").value;
-  $("#vClues").textContent = S.clueCount + " Hinweise";
-  $("#vIntro").textContent = S.introMin + (S.introMin === 1 ? " Minute" : " Minuten");
-  $("#vGap").textContent   = S.gapMin  + (S.gapMin  === 1 ? " Minute" : " Minuten");
-  const total = S.introMin + (S.clueCount - 1) * S.gapMin;
-  const rec = (S.clueCount === 6 && S.introMin === 4 && S.gapMin === 4);
-  $("#estBox").innerHTML =
-    "Bis zum letzten Hinweis: <b>" + total + " Minuten</b><br>" +
-    "<span style='opacity:.75'>" + S.introMin + " Min Briefing · dann " + S.clueCount +
-    " Hinweise im " + S.gapMin + "-Minuten-Takt · endet früher, sobald beide Fälle geschlossen sind</span>" +
-    (rec ? "<br><span style='color:var(--ok)'>✓ meine Empfehlung</span>" : "");
+/* ---------- Regeln ---------- */
+const RULES=[
+ ["1 · Die Akten","Jeder Spieler bekommt einen eigenen, realen Kriminalfall. Zu Beginn stehen das Opferdossier, der letzte gesicherte Tag und die vollständige Liste der Personen bereit, die als Verdächtige infrage kommen."],
+ ["2 · Die Hinweise","Danach fällt in festen Abständen ein neuer Ermittlungshinweis: Spurenlage, Rechtsmedizin, Zeugenaussagen, Aktenauszüge, Verhörprotokolle, Prozessberichte. Jeder Hinweis nennt seine Quelle und ist verlinkt. Ältere Hinweise bleiben jederzeit nachlesbar."],
+ ["3 · Der Ermittlungsstand","Über jeder Akte steht, wen die Polizei zu diesem Zeitpunkt tatsächlich im Visier hatte. Das ist keine Lösung — die Polizei lag oft lange falsch. Aber es zeigt, wie sich der Verdacht verschoben hat."],
+ ["4 · Skippen","Wer nicht warten will, holt sich den nächsten Hinweis sofort. Standardmäßig unbegrenzt und ohne Strafe — nur der Tempo-Vorteil beim Gleichstand geht verloren."],
+ ["5 · Die Anklage","Jederzeit möglich. Bei Fällen mit mehreren Beteiligten ordnest du jeder Person eine Rolle zu: Täter oder Helfer. Volle Zuordnung richtig = 1 Punkt. Täter richtig, Rollen daneben = 0,7. Nur einen Mitverurteilten erwischt = 0,4 und du darfst weitersuchen. Unschuldigen beschuldigt = kein Punkt, Ermittlung beendet."],
+ ["6 · Der Sieg","Sind beide Akten geschlossen, endet die Runde. Bei Gleichstand gewinnt, wer mit weniger Hinweisen ausgekommen ist."]
+];
+
+/* ---------- Modus ---------- */
+function pickMode(m){S.mode=m;sxClick();
+ if(m==="solo"){S.lanes=[newLane(),newLane()];renderPick();go("pick")}
+ else{$("#rName").value=store.g("az_name")||"";go("room")}}
+
+/* ---------- Supabase ---------- */
+async function sbFetch(path,opt){
+  const r=await fetch(SB.url+"/rest/v1/"+path,Object.assign({headers:{
+    apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json",Prefer:"return=representation"}},opt||{}));
+  if(!r.ok) throw new Error("HTTP "+r.status+" "+(await r.text()).slice(0,120));
+  const t=await r.text(); return t?JSON.parse(t):null;
 }
+function roomState(){return{phase:S.phase||"lobby",cfg:S.cfg,players:S.players,lanes:S.lanes,startedAt:S.startedAt||0}}
+async function pushRoom(){ if(S.mode!=="room"||!S.code)return;
+  try{ const cur=await sbFetch(SB.tbl+"?code=eq."+S.code+"&select=state");
+    const st=(cur&&cur[0]&&cur[0].state)||{};
+    st.cfg=S.host?S.cfg:(st.cfg||S.cfg);
+    st.phase=S.host?(S.phase||"lobby"):(st.phase||"lobby");
+    st.startedAt=S.host?(S.startedAt||0):(st.startedAt||0);
+    st.players=st.players||[{},{}]; st.players[S.me]=S.players[S.me];
+    st.lanes=st.lanes||[null,null]; st.lanes[S.me]=S.lanes[S.me];
+    await sbFetch(SB.tbl+"?code=eq."+S.code,{method:"PATCH",body:JSON.stringify({state:st})});
+  }catch(e){console.warn("push",e)} }
+async function pullRoom(){ if(S.mode!=="room"||!S.code)return;
+  try{ const r=await sbFetch(SB.tbl+"?code=eq."+S.code+"&select=state"); if(!r||!r[0])return;
+    const st=r[0].state||{}; const other=1-S.me;
+    if(!S.host){ if(st.cfg)S.cfg=st.cfg; if(st.startedAt)S.startedAt=st.startedAt;
+      if(st.phase&&st.phase!==S.phase){S.phase=st.phase;onPhase(st.phase)} }
+    if(st.players&&st.players[other])S.players[other]=st.players[other];
+    if(st.lanes&&st.lanes[other])S.lanes[other]=st.lanes[other];
+    paintScore(); if(S.running&&S.lanes[other]&&S.lanes[other].closed&&S.lanes[S.me].closed)maybeEnd();
+  }catch(e){console.warn("pull",e)} }
+function onPhase(p){
+  if(p==="brief"&&!$("#s-brief").classList.contains("on"))buildBrief();
+  if(p==="play"&&!S.running)beginPlay(true);
+  if(p==="end")endGame();
+}
+const CODE_CHARS="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const mkCode=()=>Array.from({length:4},()=>CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)]).join("");
 
-function startBriefing(){
-  syncSetup();
-  S.names[0] = ($("#n1").value.trim() || "Spieler 1").slice(0, 18);
-  S.names[1] = ($("#n2").value.trim() || "Spieler 2").slice(0, 18);
-  S.score = [0, 0];
-  S.lanes = CASES.map(() => ({ revealed:0, left:0, closed:false, status:null, partial:false, usedClues:0, notes:"" }));
+async function hostRoom(){
+  const n=($("#rName").value||"").trim(); if(!n){$("#roomMsg").textContent="Bitte zuerst deinen Namen eintragen.";return}
+  store.s("az_name",n); $("#roomMsg").textContent="Raum wird eröffnet …";
+  S.me=0;S.host=true;S.players[0]={name:n.slice(0,18),caseId:null,score:0,ready:false};
+  S.players[1]={name:"…",caseId:null,score:0,ready:false};S.lanes=[newLane(),newLane()];S.phase="lobby";
+  const code=mkCode();
+  try{ await sbFetch(SB.tbl,{method:"POST",body:JSON.stringify({code:code,state:roomState()})});
+    S.code=code; startPolling(); renderPick(); go("pick");
+    toast("Raum "+code+" eröffnet — sag den Code deinem Mitspieler");
+  }catch(e){ $("#roomMsg").innerHTML="Raum konnte nicht eröffnet werden (kein Internet?).<br>Ihr könnt stattdessen den Modus <b>Ein Gerät</b> nehmen."; }
+}
+async function joinRoom(){
+  const n=($("#rName").value||"").trim(), c=($("#rCode").value||"").trim().toUpperCase();
+  if(!n){$("#roomMsg").textContent="Bitte zuerst deinen Namen eintragen.";return}
+  if(c.length!==4){$("#roomMsg").textContent="Der Code besteht aus vier Zeichen.";return}
+  store.s("az_name",n); $("#roomMsg").textContent="Verbinde …";
+  try{ const r=await sbFetch(SB.tbl+"?code=eq."+c+"&select=state");
+    if(!r||!r[0]){$("#roomMsg").textContent="Diesen Raum gibt es nicht (mehr). Code prüfen.";return}
+    const st=r[0].state||{}; S.code=c;S.me=1;S.host=false;
+    S.cfg=st.cfg||S.cfg; S.phase=st.phase||"lobby"; S.startedAt=st.startedAt||0;
+    S.players=st.players||[{name:"Spieler 1"},{}]; S.players[1]={name:n.slice(0,18),caseId:null,score:0,ready:false};
+    S.lanes=st.lanes&&st.lanes[0]?[st.lanes[0],newLane()]:[newLane(),newLane()];
+    await pushRoom(); startPolling(); renderPick(); go("pick");
+    toast("Verbunden mit "+esc(S.players[0].name));
+  }catch(e){ $("#roomMsg").textContent="Verbindung fehlgeschlagen. Internet prüfen." }
+}
+function startPolling(){clearInterval(S.poll);S.poll=setInterval(pullRoom,2000)}
 
-  $("#briefGrid").innerHTML = CASES.map((c, i) => `
-    <article class="brief">
-      <span class="player-badge">${esc(S.names[i])}</span>
-      <div class="file-no">${esc(c.file)}</div>
+/* ---------- Fallauswahl ---------- */
+function renderPick(){
+  const room=S.mode==="room";
+  $("#pickKick").textContent=room?("Raum "+S.code+" · Schritt 2 von 4"):"Schritt 2 von 4";
+  $("#pickTitle").textContent=room?"Wähle deinen Fall":"Wählt eure Fälle";
+  $("#pickSub").textContent=room
+    ? "Du bearbeitest diesen Fall allein — dein Mitspieler sieht ihn nicht. Wählt zwei verschiedene."
+    : "Jeder Spieler bearbeitet einen eigenen Fall. Wählt zwei verschiedene.";
+  const grid=$("#caseGrid");
+  grid.innerHTML=CASES.map(c=>{
+    const mine=S.players.findIndex(p=>p.caseId===c.id);
+    const taken=room&&mine===1-S.me;
+    const sel=mine>=0;
+    const helfer=(c.truth.helfer||[]).length, tot=c.truth.taeter.length+helfer;
+    return `<button class="cs ${sel?"sel":""} ${taken?"taken":""}" data-id="${c.id}">
+      <span class="pick">${sel?(room?"✓":mine+1):""}</span>
+      <div class="cs-top"><span>${esc(c.land)}</span><span>·</span><span>${c.year}</span></div>
       <h3>${esc(c.title)}</h3>
-      <div class="meta">${c.tags.map(t => '<span class="tag">' + esc(t) + "</span>").join("")}</div>
-      ${c.intro.map(p => "<p>" + esc(p) + "</p>").join("")}
-      <div class="stamp">VERTRAULICH</div>
-      <div style="height:26px"></div>
-    </article>`).join("");
+      <div class="tz">${esc(c.teaser)}</div>
+      <div class="cs-bot">
+        <span class="dots">${[1,2,3,4].map(i=>`<i class="${i<=(c.difficulty||2)?"on":""}"></i>`).join("")}</span>
+        <span class="badge">${esc(c.place.split(",")[0])}</span>
+        <span class="badge ${tot>1?"multi":""}">${tot>1?tot+" Beteiligte":"1 Täter"}</span>
+        <span class="badge">${c.clues.length} Hinweise</span>
+      </div></button>`}).join("");
+  $$("#caseGrid .cs").forEach(b=>b.addEventListener("click",()=>toggleCase(b.dataset.id)));
+  paintSelBar();
+}
+function toggleCase(id){
+  sxClick();
+  if(S.mode==="room"){ S.players[S.me].caseId = S.players[S.me].caseId===id?null:id; pushRoom(); }
+  else{
+    const i=S.players.findIndex(p=>p.caseId===id);
+    if(i>=0){S.players[i].caseId=null}
+    else{ const slot=S.players.findIndex(p=>!p.caseId); if(slot<0){toast("Erst eine Auswahl abwählen.");return} S.players[slot].caseId=id; }
+  }
+  renderPick();
+}
+function paintSelBar(){
+  const bar=$("#selBar"), room=S.mode==="room";
+  if(room){
+    const my=S.players[S.me].caseId, other=S.players[1-S.me].caseId;
+    const ok=my&&other&&my!==other;
+    bar.innerHTML=`<div style="flex:1;min-width:200px;font-family:var(--fM);font-size:12px;letter-spacing:.06em">
+        <div>DU: ${my?esc(caseById(my).title):"— noch nichts gewählt —"}</div>
+        <div style="color:var(--mu);margin-top:3px">${esc(S.players[1-S.me].name)}: ${other?esc(caseById(other).title):"wählt noch …"}</div></div>
+      ${S.host?`<button class="btn btn-p" ${ok?"":"disabled"} onclick="toSetup()">Weiter</button>`
+             :`<span class="mo mu" style="font-size:12px">${ok?"Warte auf Start durch "+esc(S.players[0].name):"Beide müssen wählen"}</span>`}`;
+  }else{
+    const a=S.players[0].caseId,b=S.players[1].caseId, ok=a&&b&&a!==b;
+    bar.innerHTML=`<div style="flex:1;min-width:200px;font-family:var(--fM);font-size:12px">
+        <div>1 · ${a?esc(caseById(a).title):"— frei —"}</div>
+        <div style="color:var(--mu);margin-top:3px">2 · ${b?esc(caseById(b).title):"— frei —"}</div></div>
+      <button class="btn btn-g btn-s" onclick="randomPick()">Zufall</button>
+      <button class="btn btn-p" ${ok?"":"disabled"} onclick="toSetup()">Weiter</button>`;
+  }
+}
+function randomPick(){
+  const p=[...CASES].sort(()=>Math.random()-.5);
+  S.players[0].caseId=p[0].id;S.players[1].caseId=p[1%p.length].id;renderPick();sxClick();
+}
+function toSetup(){
+  if(S.mode==="room"){$("#nameGrid").style.display="none"}
+  else{$("#n1").value=S.players[0].name;$("#n2").value=S.players[1].name;
+    $("#l1").textContent="Spieler 1 · "+caseById(S.players[0].caseId).title;
+    $("#l2").textContent="Spieler 2 · "+caseById(S.players[1].caseId).title}
+  syncCfg();go("setup")
+}
 
-  S.briefLeft = S.introMin * 60;
-  $("#briefClock").textContent = mmss(S.briefLeft);
-  clearInterval(S.briefTimer);
-  S.briefTimer = setInterval(() => {
-    S.briefLeft--;
-    $("#briefClock").textContent = mmss(S.briefLeft);
-    if (S.briefLeft <= 10 && S.briefLeft > 0) sfxTickTock();
-    if (S.briefLeft <= 0) { clearInterval(S.briefTimer); startGame(); }
-  }, 1000);
+/* ---------- Einstellungen ---------- */
+function syncCfg(){
+  S.cfg.clues=+$("#rClues").value; S.cfg.intro=+$("#rIntro").value; S.cfg.gap=+$("#rGap").value;
+  const maxC=Math.min(...S.players.filter(p=>p.caseId).map(p=>caseById(p.caseId).clues.length));
+  if(isFinite(maxC)&&S.cfg.clues>maxC){S.cfg.clues=maxC;$("#rClues").value=maxC}
+  $("#vClues").textContent=S.cfg.clues+" Hinweise";
+  $("#vIntro").textContent=S.cfg.intro+" Min";
+  $("#vGap").textContent=S.cfg.gap+" Min";
+  const tot=S.cfg.intro+(S.cfg.clues-1)*S.cfg.gap;
+  const rec=S.cfg.clues===7&&S.cfg.intro===5&&S.cfg.gap===4;
+  $("#est").innerHTML="Bis zum letzten Hinweis: <b>"+tot+" Minuten</b><br><span style='opacity:.75'>"+
+    S.cfg.intro+" Min Aktenstudium · dann "+S.cfg.clues+" Hinweise im "+S.cfg.gap+"-Minuten-Takt · endet früher, sobald beide Akten geschlossen sind</span>"+
+    (rec?"<br><span style='color:var(--ok)'>✓ meine Empfehlung</span>":"")+
+    (isFinite(maxC)?"<br><span style='opacity:.6;font-size:11px'>Maximal "+maxC+" Hinweise — so viele hat der kürzere der beiden Fälle</span>":"");
+  if(S.mode==="room"&&S.host)pushRoom();
+}
+
+/* ---------- Briefing ---------- */
+function startBrief(){
+  if(S.mode!=="room"){
+    S.players[0].name=($("#n1").value.trim()||"Spieler 1").slice(0,18);
+    S.players[1].name=($("#n2").value.trim()||"Spieler 2").slice(0,18);
+  }
+  S.players.forEach(p=>p.score=0); S.lanes=[newLane(),newLane()];
+  S.phase="brief"; buildBrief(); if(S.mode==="room")pushRoom();
+}
+function briefCard(i){
+  const c=caseById(S.players[i].caseId); if(!c)return"";
+  const t=c.truth, multi=(t.taeter.length+(t.helfer||[]).length)>1;
+  return `<article class="paper">
+    <span class="pbadge">${esc(S.players[i].name)}</span>
+    <div class="fno">${esc(c.file)}</div><h3>${esc(c.title)}</h3>
+    <div style="font-size:12px;color:#7a7365;margin-top:2px">${esc(c.subtitle||"")} · ${esc(c.place)} · ${esc(c.date)}</div>
+    <div class="meta">${(c.tags||[]).map(x=>'<span class="tag">'+esc(x)+"</span>").join("")}</div>
+    <div class="lined">${c.intro.map(p=>"<p>"+esc(p)+"</p>").join("")}</div>
+    <div class="sec-h">Das Opfer · ${esc(c.victim.name)}</div>
+    <div class="lined"><p>${esc(c.victim.dossier)}</p></div>
+    <div class="sec-h">Der letzte gesicherte Tag</div>
+    <div class="lined"><p>${esc(c.victim.lastDay)}</p></div>
+    <div class="sec-h">Personenkreis · ${c.suspects.length} Namen in der Akte${multi?" · mehrere Beteiligte möglich":""}</div>
+    <div class="rost">${c.suspects.map(s=>`<div class="rp"><div class="av">${esc(s.init)}</div>
+      <div><div class="nm">${esc(s.name)}</div><div class="rl">${esc(s.role)}</div><div class="bi">${esc(s.bio)}</div></div></div>`).join("")}</div>
+    <div class="stamp">VERTRAULICH</div><div style="height:26px"></div></article>`;
+}
+function buildBrief(){
+  const room=S.mode==="room";
+  $("#briefGrid").style.gridTemplateColumns=room?"1fr":"repeat(auto-fit,minmax(420px,1fr))";
+  $("#briefGrid").innerHTML=room?briefCard(S.me):[0,1].map(briefCard).join("");
+  $("#readyBtn").style.display=(room&&!S.host)?"none":"";
+  S.briefLeft=S.cfg.intro*60; $("#bClock").textContent=mmss(S.briefLeft);
+  clearInterval(S.briefT);
+  S.briefT=setInterval(()=>{S.briefLeft--;$("#bClock").textContent=mmss(S.briefLeft);
+    if(S.briefLeft<=10&&S.briefLeft>0)sxTick();
+    if(S.briefLeft<=0){clearInterval(S.briefT); if(!room||S.host)beginPlay()}},1000);
   go("brief");
 }
 
 /* ---------- Spielbrett ---------- */
-function laneHTML(c, i){
-  return `
-  <section class="lane" id="lane${i}">
-    <div class="lane-top">
-      <div class="lane-title">
-        <div>
-          <h3>${esc(c.title)}</h3>
-          <div class="lane-sub">${esc(c.file)} · ${esc(c.place)}</div>
-        </div>
-        <span class="who p${i+1}">${esc(S.names[i])}</span>
-      </div>
+function laneHTML(i){
+  const c=caseById(S.players[i].caseId), room=S.mode==="room";
+  return `<section class="lane" id="ln${i}">
+    <div class="lt"><div class="lt-top"><div><h3>${esc(c.title)}</h3>
+      <div class="lt-sub">${esc(c.file)} · ${esc(c.place)}</div></div>
+      <span class="who ${i===0?"a":"b"}">${esc(S.players[i].name)}</span></div></div>
+    <div class="ptrack" id="pt${i}"><div class="lbl">Ermittlungsstand der Polizei</div>
+      <div class="foc">—</div><div class="nt"></div></div>
+    <div class="tbar">
+      <div class="ring"><svg viewBox="0 0 60 60"><circle class="bgc" cx="30" cy="30" r="25"></circle>
+        <circle class="fgc" id="rg${i}" cx="30" cy="30" r="25" stroke-dasharray="157.08" stroke-dashoffset="0"></circle></svg>
+        <div class="num" id="rn${i}">0</div></div>
+      <div class="tinfo"><div class="big" id="tm${i}">--:--</div><div class="sm" id="tl${i}">Ermittlung läuft</div>
+        <div class="pips" id="pp${i}"></div></div>
+      <button class="skip" id="sk${i}" onclick="doSkip(${i})">⏭ Nächster<br>Hinweis</button>
     </div>
-    <div class="timer-bar">
-      <div class="ring">
-        <svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="25"></circle>
-        <circle class="fg" id="ring${i}" cx="30" cy="30" r="25" stroke-dasharray="157.08" stroke-dashoffset="0"></circle></svg>
-        <div class="num" id="ringN${i}">0</div>
-      </div>
-      <div class="timer-info">
-        <div class="big" id="tm${i}">--:--</div>
-        <div class="small" id="tl${i}">Ermittlung läuft</div>
-        <div class="pips" id="pips${i}"></div>
-      </div>
+    <div class="tabs">
+      <button class="tab on" data-t="clues" data-i="${i}">Hinweise <span id="cc${i}">0</span></button>
+      <button class="tab" data-t="susp" data-i="${i}">Verdächtige</button>
+      <button class="tab" data-t="vict" data-i="${i}">Opfer</button>
     </div>
-    <div class="deck" id="deck${i}">
-      <div class="waiting" id="wait${i}">Warte auf ersten Hinweis<span class="dots"></span></div>
-    </div>
-    <div class="notes">
-      <label for="nt${i}">Notizblock</label>
-      <textarea id="nt${i}" placeholder="Verdacht, Widersprüche, Namen …" spellcheck="false"></textarea>
-    </div>
-    <div class="lane-foot" id="foot${i}">
-      <button class="btn btn-accuse" onclick="openAccuse(${i})">⚖ Beschuldigen</button>
-    </div>
+    <div class="pane on" id="pn-clues-${i}"><div class="wait" id="wt${i}">Warte auf ersten Hinweis …</div></div>
+    <div class="pane" id="pn-susp-${i}">${c.suspects.map(s=>`<div class="sp"><div class="av">${esc(s.init)}</div>
+      <div><div class="nm">${esc(s.name)}</div><div class="rl">${esc(s.role)}</div><div class="bi">${esc(s.bio)}</div></div></div>`).join("")}</div>
+    <div class="pane" id="pn-vict-${i}"><div class="dos">
+      <h4>Das Opfer · ${esc(c.victim.name)}</h4><p>${esc(c.victim.dossier)}</p>
+      <h4>Der letzte gesicherte Tag</h4><p>${esc(c.victim.lastDay)}</p>
+      <h4>Ausgangslage</h4>${c.intro.map(p=>"<p style='margin-bottom:9px'>"+esc(p)+"</p>").join("")}</div></div>
+    <div class="nts"><label for="nt${i}">Notizblock</label>
+      <textarea id="nt${i}" placeholder="Verdacht, Widersprüche, Namen …" spellcheck="false"></textarea></div>
+    <div class="lf" id="lf${i}"><button class="btn acc-btn" onclick="openAcc(${i})">⚖ Beschuldigen</button></div>
   </section>`;
 }
-
-function startGame(){
-  clearInterval(S.briefTimer);
-  $("#board").innerHTML = CASES.map(laneHTML).join("");
-  $("#sc1n").textContent = S.names[0]; $("#sc2n").textContent = S.names[1];
-  updateScore();
-  CASES.forEach((c, i) => {
-    const p = $("#pips" + i);
-    p.innerHTML = Array.from({ length: S.clueCount }, () => '<span class="pip"></span>').join("");
-    $("#nt" + i).addEventListener("input", e => { S.lanes[i].notes = e.target.value; });
+function beginPlay(fromSync){
+  clearInterval(S.briefT);
+  if(S.running)return;
+  const room=S.mode==="room";
+  if(!fromSync){ S.startedAt=now(); S.phase="play"; }
+  S.lanes.forEach(L=>{if(L)L.nextAt=now()+S.cfg.gap*60000});
+  const idx = room?[S.me]:[0,1];
+  $("#board").className="board"+((room||idx.length===1)?" solo":"");
+  $("#board").innerHTML=idx.map(laneHTML).join("");
+  $("#roomTag").style.display=room?"":"none";
+  if(room)$("#roomTag").textContent="RAUM "+S.code;
+  idx.forEach(i=>{
+    $("#pp"+i).innerHTML=Array.from({length:S.cfg.clues},()=>'<span class="pip"></span>').join("");
+    $("#nt"+i).addEventListener("input",e=>{S.lanes[i].notes=e.target.value});
+    if(S.cfg.skip==="off")$("#sk"+i).disabled=true;
   });
-  go("game");
-  S.running = true; S.paused = false;
-  CASES.forEach((c, i) => dropClue(i));           // Hinweis 1 sofort nach dem Briefing
-  clearInterval(S.tick);
-  S.tick = setInterval(gameTick, 1000);
+  $$("#board .tab").forEach(b=>b.addEventListener("click",()=>{
+    const i=b.dataset.i,t=b.dataset.t;
+    $$("#board .tab").forEach(x=>{if(x.dataset.i===i)x.classList.toggle("on",x===b)});
+    ["clues","susp","vict"].forEach(k=>$("#pn-"+k+"-"+i).classList.toggle("on",k===t));sxClick()}));
+  paintScore(); go("game"); S.running=true; S.paused=false;
+  idx.forEach(i=>dropClue(i,true));
+  clearInterval(S.tick); S.tick=setInterval(tick,1000);
+  if(room)pushRoom();
 }
-
-function gameTick(){
-  if (S.paused) return;
-  S.lanes.forEach((L, i) => {
-    if (L.closed || L.revealed >= S.clueCount) return;
-    L.left--;
-    if (L.left <= 5 && L.left > 0) sfxTickTock();
-    if (L.left <= 0) dropClue(i); else paintTimer(i);
+function myLanes(){return S.mode==="room"?[S.me]:[0,1]}
+function tick(){
+  if(S.paused)return;
+  myLanes().forEach(i=>{
+    const L=S.lanes[i]; if(!L||L.closed||L.revealed>=S.cfg.clues)return;
+    const left=Math.round((L.nextAt-now())/1000);
+    if(left<=5&&left>0)sxTick();
+    if(left<=0)dropClue(i); else paintTimer(i);
   });
 }
-
 function paintTimer(i){
-  const L = S.lanes[i], total = S.gapMin * 60;
-  const done = L.closed || L.revealed >= S.clueCount;
-  const tm = $("#tm" + i), tl = $("#tl" + i), ring = $("#ring" + i), rn = $("#ringN" + i);
-  if (!tm) return;
-  if (done){
-    tm.textContent = L.closed ? "GESCHLOSSEN" : "KOMPLETT";
-    tl.textContent = L.closed ? "Akte abgeschlossen" : "Alle Hinweise ausgespielt";
-    ring.style.strokeDashoffset = "157.08"; rn.textContent = "–";
-    return;
+  const L=S.lanes[i], tot=S.cfg.gap*60, tm=$("#tm"+i); if(!tm)return;
+  const done=L.closed||L.revealed>=S.cfg.clues;
+  const sk=$("#sk"+i);
+  if(done){ tm.textContent=L.closed?"GESCHLOSSEN":"KOMPLETT";
+    $("#tl"+i).textContent=L.closed?"Akte abgeschlossen":"Alle Hinweise ausgespielt";
+    $("#rg"+i).style.strokeDashoffset="157.08"; $("#rn"+i).textContent="–"; if(sk)sk.disabled=true; return}
+  const left=Math.max(0,Math.round((L.nextAt-now())/1000));
+  tm.textContent=mmss(left);
+  $("#tl"+i).textContent="bis Hinweis "+(L.revealed+1)+" von "+S.cfg.clues;
+  $("#rg"+i).style.strokeDashoffset=String(157.08*(1-left/tot));
+  $("#rg"+i).style.stroke=left<=20?"var(--ac2)":"var(--ac)";
+  $("#rn"+i).textContent=L.revealed;
+}
+function doSkip(i){
+  const L=S.lanes[i]; if(!L||L.closed||L.revealed>=S.cfg.clues||S.cfg.skip==="off")return;
+  L.skips++; if(S.cfg.skip==="cost")toast("Skip "+L.skips+" · kostet später 0,1 Punkte");
+  dropClue(i); sxClick();
+}
+function dropClue(i,first){
+  const L=S.lanes[i], c=caseById(S.players[i].caseId);
+  if(!L||L.closed||L.revealed>=S.cfg.clues)return;
+  const cl=c.clues[L.revealed]; L.revealed++; L.nextAt=now()+S.cfg.gap*60000;
+  const w=$("#wt"+i); if(w)w.remove();
+  const card=document.createElement("article"); card.className="clue fresh";
+  card.innerHTML=`<div class="ch"><span class="cat ${esc(cl.cat)}">${esc(cl.label||cl.cat)}</span>
+      <span class="cno">HINWEIS ${String(L.revealed).padStart(2,"0")} / ${String(S.cfg.clues).padStart(2,"0")}</span></div>
+    <h4>${esc(cl.title)}</h4><p>${esc(cl.text)}</p>
+    ${cl.quote?'<div class="q">„'+esc(cl.quote)+'“</div>':""}
+    ${cl.sketch?'<div class="sk">'+cl.sketch+"</div>":""}
+    <div class="src">Quelle: ${cl.url?'<a href="'+esc(cl.url)+'" target="_blank" rel="noopener noreferrer">'+esc(cl.src)+" ↗</a>":esc(cl.src)}</div>`;
+  const pane=$("#pn-clues-"+i); pane.prepend(card); pane.scrollTop=0;
+  setTimeout(()=>card.classList.remove("fresh"),6000);
+  $$("#pp"+i+" .pip").forEach((p,k)=>p.classList.toggle("on",k<L.revealed));
+  $("#cc"+i).textContent=L.revealed;
+  paintTimer(i); paintTrack(i); if(!first)sxClue();
+  if(S.mode==="room")pushRoom();
+}
+function paintTrack(i){
+  const c=caseById(S.players[i].caseId), L=S.lanes[i], el=$("#pt"+i); if(!el)return;
+  const tr=(c.policeTrack||[]).filter(t=>t.after<=L.revealed).pop();
+  if(!tr){el.style.display="none";return}
+  el.style.display="";
+  el.querySelector(".foc").textContent=tr.focus;
+  el.querySelector(".nt").textContent=tr.note||"";
+}
+function paintScore(){
+  $("#sc1n").textContent=S.players[0].name; $("#sc2n").textContent=S.players[1].name;
+  $("#sc1p").textContent=pts(S.players[0].score); $("#sc2p").textContent=pts(S.players[1].score);
+}
+
+/* ---------- Anklage mit Rollenzuordnung ---------- */
+function openAcc(i){
+  const L=S.lanes[i]; if(!L||L.closed)return;
+  const c=caseById(S.players[i].caseId);
+  S.acc={lane:i,roles:{}}; sxClick();
+  const multi=(c.truth.taeter.length+(c.truth.helfer||[]).length)>1;
+  $("#accKick").textContent=c.file+" · "+S.players[i].name;
+  $("#accHelp").innerHTML=multi
+    ? "In diesem Fall wurden <b>mehrere Personen</b> verurteilt. Tippe eine Person an, um sie als <b style='color:var(--ac)'>Täter</b> zu markieren, nochmal für <b style='color:var(--wn)'>Helfer</b>, ein drittes Mal zum Aufheben. Volle Punkte gibt es nur für die komplett richtige Zuordnung."
+    : "Wer hat die Tat begangen? Eine falsche Anklage beendet deine Ermittlung in diesem Fall.";
+  $("#accList").innerHTML=c.suspects.map(s=>`<button class="arow" data-id="${s.id}">
+      <span class="av">${esc(s.init)}</span>
+      <span style="min-width:0"><span class="nm">${esc(s.name)}</span><br><span class="rl">${esc(s.role)}</span></span>
+      <span class="rolebadge">nicht beschuldigt</span></button>`).join("");
+  $$("#accList .arow").forEach(b=>b.addEventListener("click",()=>cycleRole(b,multi)));
+  $("#accGo").disabled=true; $("#ovAcc").classList.add("on");
+}
+function cycleRole(b,multi){
+  const id=b.dataset.id, cur=S.acc.roles[id]||"none";
+  const next = cur==="none" ? "taeter" : (cur==="taeter" && multi ? "helfer" : "none");
+  if(next==="taeter"&&!multi) Object.keys(S.acc.roles).forEach(k=>{if(k!==id)delete S.acc.roles[k]});
+  if(next==="none")delete S.acc.roles[id]; else S.acc.roles[id]=next;
+  $$("#accList .arow").forEach(x=>{
+    const r=S.acc.roles[x.dataset.id]||"none";
+    x.classList.toggle("t",r==="taeter"); x.classList.toggle("h",r==="helfer");
+    x.querySelector(".rolebadge").textContent = r==="taeter"?"Täter":r==="helfer"?"Helfer":"nicht beschuldigt";
+  });
+  $("#accGo").disabled=!Object.values(S.acc.roles).includes("taeter"); sxClick();
+}
+function closeAcc(){$("#ovAcc").classList.remove("on")}
+function fireAcc(){
+  closeAcc(); const ov=$("#ovCd"); ov.classList.add("on");
+  let n=3; $("#cdN").textContent=n; beep(440,.16,"square",.06);
+  const iv=setInterval(()=>{n--; if(n>0){$("#cdN").textContent=n;beep(440,.16,"square",.06)}
+    else{clearInterval(iv);ov.classList.remove("on");judge()}},900);
+}
+const setEq=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
+function judge(){
+  const i=S.acc.lane, c=caseById(S.players[i].caseId), L=S.lanes[i];
+  const T=new Set(c.truth.taeter), H=new Set(c.truth.helfer||[]), ALL=new Set([...T,...H]);
+  const mt=new Set(Object.keys(S.acc.roles).filter(k=>S.acc.roles[k]==="taeter"));
+  const mh=new Set(Object.keys(S.acc.roles).filter(k=>S.acc.roles[k]==="helfer"));
+  const nameOf=id=>(c.suspects.find(s=>s.id===id)||{}).name||id;
+  const listed=[...mt].map(nameOf).join(", ");
+  let ic,ti,tx,gain=0,close=true,st="lose";
+
+  if(setEq(mt,T)&&setEq(mh,H)){
+    gain=L.partial?0.6:1; st="win";
+    ic="ok"; ti="Anklage erhoben — und sie hält.";
+    tx="<b>"+esc(listed)+"</b>"+(H.size?" und die Rollenzuordnung":"")+" — genau so hat es das Gericht festgestellt. "+
+       esc(S.players[i].name)+" erhält "+pts(gain)+" Punkte, geknackt nach "+L.revealed+" von "+S.cfg.clues+" Hinweisen.";
+  } else if(setEq(mt,T)){
+    gain=L.partial?0.4:0.7; st="win"; ic="ok"; ti="Täter richtig — Rollen daneben.";
+    tx="<b>"+esc(listed)+"</b> ist korrekt. Die Zuordnung der weiteren Beteiligten stimmt aber nicht: "+
+       (H.size?"als Helfer verurteilt wurde "+esc([...H].map(nameOf).join(", "))+".":"es gab gar keinen Helfer.")+
+       " "+pts(gain)+" Punkte.";
+  } else if(mt.size&&[...mt].every(x=>ALL.has(x))&&!L.partial){
+    gain=0.4; close=false; L.partial=true; st="half"; ic="hf"; ti="Halber Treffer.";
+    tx="<b>"+esc(listed)+"</b> wurde tatsächlich verurteilt — aber nicht in dieser Rolle. "+pts(gain)+
+       " Punkte für "+esc(S.players[i].name)+". Die Akte bleibt offen, du darfst weitersuchen.";
+  } else {
+    gain=0; st="lose"; ic="no"; ti="Falsche Anklage.";
+    const innocent=[...mt].filter(x=>!ALL.has(x)).map(nameOf).join(", ");
+    tx=(innocent?"<b>"+esc(innocent)+"</b> hat mit der Tat nichts zu tun. ":"Diese Zuordnung trifft nicht zu. ")+
+       "Kein Punkt — deine Ermittlung in diesem Fall ist beendet.";
   }
-  tm.textContent = mmss(L.left);
-  tl.textContent = "bis Hinweis " + (L.revealed + 1) + " von " + S.clueCount;
-  ring.style.strokeDashoffset = String(157.08 * (1 - L.left / total));
-  ring.style.stroke = L.left <= 20 ? "var(--accent2)" : "var(--accent)";
-  rn.textContent = L.revealed;
+  if(S.cfg.skip==="cost"&&gain>0){const pen=Math.min(gain,L.skips*.1);
+    if(pen>0){gain=Math.round((gain-pen)*100)/100; tx+=" <span style='color:var(--wn)'>("+L.skips+" Skips: −"+pts(pen)+")</span>"}}
+  S.players[i].score=Math.round((S.players[i].score+gain)*100)/100;
+  if(close){L.closed=true;L.status=st==="half"?"lose":st;L.used=L.revealed}
+  (st==="win"?sxWin:st==="half"?sxHalf:sxLose)();
+  $("#resIc").innerHTML=`<div class="ricon ${ic}">`+(ic==="ok"?'<svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>':
+    ic==="no"?'<svg viewBox="0 0 24 24" stroke="currentColor"><path d="M6 6l12 12M18 6L6 18"/></svg>':
+    '<svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor" stroke="none"/></svg>')+"</div>";
+  $("#resT").textContent=ti; $("#resX").innerHTML=tx;
+  $("#resF").innerHTML='<button class="btn btn-p btn-s" onclick="closeRes()">'+(close?"Akte schließen":"Weiter ermitteln")+"</button>";
+  $("#ovRes").classList.add("on"); paintScore(); if(S.mode==="room")pushRoom();
 }
-
-function dropClue(i){
-  const L = S.lanes[i], c = CASES[i];
-  if (L.closed || L.revealed >= S.clueCount) return;
-  const clue = c.clues[L.revealed];
-  L.revealed++;
-  L.left = S.gapMin * 60;
-
-  const w = $("#wait" + i); if (w) w.remove();
-  const deck = $("#deck" + i);
-  const card = document.createElement("article");
-  card.className = "clue fresh";
-  card.innerHTML = `
-    <div class="clue-head">
-      <span class="cat ${clue.cat}">${esc(clue.label)}</span>
-      <span class="clue-no">HINWEIS ${String(L.revealed).padStart(2, "0")} / ${String(S.clueCount).padStart(2, "0")}</span>
-    </div>
-    <h4>${esc(clue.title)}</h4>
-    <p>${esc(clue.text)}</p>
-    ${clue.quote ? '<div class="quote">„' + esc(clue.quote) + "“</div>" : ""}
-    ${clue.sketch ? '<div class="sketch">' + clue.sketch + "</div>" : ""}
-    <div class="src">Quelle: ${esc(clue.src)}</div>`;
-  deck.prepend(card);
-  deck.scrollTop = 0;
-  setTimeout(() => card.classList.remove("fresh"), 6000);
-
-  $$("#pips" + i + " .pip").forEach((p, k) => p.classList.toggle("on", k < L.revealed));
-  paintTimer(i);
-  sfxClue();
-  toast("Neuer Hinweis für " + S.names[i]);
+function closeRes(){
+  $("#ovRes").classList.remove("on");
+  const i=S.acc.lane, L=S.lanes[i];
+  if(L.closed)closeLane(i);
+  maybeEnd();
 }
-
-function updateScore(){
-  $("#sc1p").textContent = fmtPts(S.score[0]);
-  $("#sc2p").textContent = fmtPts(S.score[1]);
-}
-
-/* ---------- Anklage ---------- */
-function openAccuse(i){
-  if (S.lanes[i].closed) return;
-  S.accuseLane = i; S.accusePick = null; sfxClick();
-  const c = CASES[i], L = S.lanes[i];
-  $("#accKick").textContent = c.file + " · " + S.names[i];
-  $("#suspList").innerHTML = c.suspects.map(sp => `
-    <button class="susp" data-id="${sp.id}" ${L.partial && sp.id === c.partial ? "disabled" : ""}>
-      <span class="av">${esc(sp.init)}</span>
-      <span><span class="nm">${esc(sp.name)}</span><br><span class="rl">${esc(sp.role)}</span></span>
-    </button>`).join("");
-  $$("#suspList .susp").forEach(b => b.addEventListener("click", () => {
-    $$("#suspList .susp").forEach(x => x.classList.remove("sel"));
-    b.classList.add("sel"); S.accusePick = b.dataset.id;
-    $("#accConfirm").disabled = false; sfxClick();
-  }));
-  $("#accConfirm").disabled = true;
-  $("#ovAccuse").classList.add("on");
-}
-function closeAccuse(){ $("#ovAccuse").classList.remove("on"); }
-
-function fireAccusation(){
-  if (!S.accusePick) return;
-  closeAccuse();
-  const ov = $("#ovCountdown"); ov.classList.add("on");
-  let n = 3; $("#cdNum").textContent = n; beep(440, .16, "square", .06);
-  const iv = setInterval(() => {
-    n--;
-    if (n > 0){ $("#cdNum").textContent = n; beep(440, .16, "square", .06); }
-    else { clearInterval(iv); ov.classList.remove("on"); evaluate(); }
-  }, 900);
-}
-
-function evaluate(){
-  const i = S.accuseLane, c = CASES[i], L = S.lanes[i], pick = S.accusePick;
-  const sp = c.suspects.find(x => x.id === pick);
-  let icon, title, text, foot;
-
-  if (pick === c.correct){
-    const gain = L.partial ? 0.5 : 1;
-    S.score[i] += gain; L.closed = true; L.status = "win"; L.usedClues = L.revealed;
-    sfxWin();
-    icon = `<div class="result-icon ok"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>`;
-    title = "Anklage erhoben — und sie hält.";
-    text = "<b>" + esc(sp.name) + "</b> ist die vom Gericht als Täter festgestellte Person. " +
-           esc(S.names[i]) + " erhält " + fmtPts(gain) + (gain === 1 ? " Punkt" : " Punkte") +
-           " — geknackt nach " + L.revealed + " von " + S.clueCount + " Hinweisen.";
-    foot = `<button class="btn btn-primary btn-sm" onclick="closeResult()">Weiter</button>`;
-  }
-  else if (c.partial && pick === c.partial && !L.partial){
-    S.score[i] += 0.5; L.partial = true; sfxHalf();
-    icon = `<div class="result-icon half"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 3v18M3 12h18" opacity=".3"/><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor" stroke="none"/></svg></div>`;
-    title = "Halber Treffer.";
-    text = "<b>" + esc(sp.name) + "</b> wurde tatsächlich verurteilt — aber diese Person saß nicht am Steuer. " +
-           "Ein halber Punkt für " + esc(S.names[i]) + ". Die Akte bleibt offen, du darfst weitersuchen.";
-    foot = `<button class="btn btn-primary btn-sm" onclick="closeResult()">Weiter ermitteln</button>`;
-  }
-  else {
-    L.closed = true; L.status = "lose"; sfxLose();
-    icon = `<div class="result-icon no"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M6 6l12 12M18 6L6 18"/></svg></div>`;
-    title = "Falsche Anklage.";
-    text = "<b>" + esc(sp.name) + "</b> hat mit der Tat nichts zu tun. Kein Punkt — deine Ermittlung in diesem Fall ist beendet. " +
-           esc(S.names[i === 0 ? 1 : 0]) + " ermittelt weiter.";
-    foot = `<button class="btn btn-primary btn-sm" onclick="closeResult()">Akte schließen</button>`;
-  }
-
-  $("#resIcon").innerHTML = icon;
-  $("#resTitle").textContent = title;
-  $("#resText").innerHTML = text;
-  $("#resFoot").innerHTML = foot;
-  $("#ovResult").classList.add("on");
-  updateScore();
-}
-
-function closeResult(){
-  $("#ovResult").classList.remove("on");
-  const i = S.accuseLane, L = S.lanes[i];
-  if (L.closed) closeLane(i);
-  if (S.lanes.every(x => x.closed)) setTimeout(endGame, 900);
-}
-
 function closeLane(i){
-  const L = S.lanes[i], c = CASES[i];
-  $("#lane" + i).classList.add("closed");
-  paintTimer(i);
-  $("#foot" + i).outerHTML = `
-    <div class="verdictbox ${L.status}" id="foot${i}">
-      <h4>${L.status === "win" ? "✓ Fall gelöst" : "✕ Ermittlung gescheitert"}</h4>
-      <p>${L.status === "win"
-        ? "Die Akte ist geschlossen. " + esc(S.names[i]) + " lag richtig."
-        : "Keine weiteren Anklagen in diesem Fall möglich."}</p>
-      <button class="btn btn-sm btn-ghost" onclick="revealSolution(${i})">Auflösung anzeigen</button>
-    </div>`;
+  const L=S.lanes[i], c=caseById(S.players[i].caseId), el=$("#ln"+i); if(!el)return;
+  el.classList.add("closed"); paintTimer(i);
+  const foot=$("#lf"+i); if(!foot)return;
+  foot.outerHTML=`<div class="vbox ${L.status}" id="lf${i}">
+    <h4>${L.status==="win"?"✓ Fall gelöst":"✕ Ermittlung gescheitert"}</h4>
+    <p>${L.status==="win"?"Die Akte ist geschlossen. "+esc(S.players[i].name)+" lag richtig."
+      :"Keine weiteren Anklagen in diesem Fall möglich."}</p>
+    <button class="btn btn-s btn-g" onclick="reveal(${i})">Auflösung anzeigen</button></div>`;
 }
-
-function revealSolution(i){
-  const c = CASES[i];
-  $("#foot" + i).insertAdjacentHTML("beforeend", `
-    <div class="solution" style="margin-top:14px;padding:16px 18px">
-      <div class="who-did">Täter: ${esc(c.solution.who)}</div>
-      <p style="font-size:13.5px">${esc(c.solution.text)}</p>
-      <div class="verdict-line">${esc(c.solution.verdict)}</div>
-    </div>`);
-  $("#foot" + i).querySelector("button").remove();
+function reveal(i){
+  const c=caseById(S.players[i].caseId), f=$("#lf"+i);
+  f.insertAdjacentHTML("beforeend",`<div class="sol" style="margin-top:12px;padding:16px 18px">
+    <div class="wd">Täter: ${esc(c.solution.who)}</div>
+    <p style="font-size:13.5px">${esc(c.solution.text)}</p>
+    ${c.solution.quote?'<p style="font-style:italic;font-size:13.5px">„'+esc(c.solution.quote)+'“</p>':""}
+    <div class="vl">${esc(c.solution.verdict)}<br><b>${esc(c.solution.status||"")}</b></div>
+    <ul class="lnks">${(c.links||[]).map(l=>'<li><span class="lk">'+esc(l.kind||"link")+'</span><a href="'+esc(l.u)+'" target="_blank" rel="noopener noreferrer">'+esc(l.t)+" ↗</a></li>").join("")}</ul>
+  </div>`);
+  const b=f.querySelector("button"); if(b)b.remove();
+}
+function maybeEnd(){
+  const all=S.mode==="room"?S.lanes.every(L=>L&&L.closed):S.lanes.every(L=>L.closed);
+  if(all)setTimeout(endGame,800);
 }
 
 /* ---------- Pause / Ende ---------- */
-function togglePause(){
-  if (!S.running) return;
-  S.paused = !S.paused;
-  $("#pauseVeil").classList.toggle("on", S.paused);
-  $("#pauseBtn").innerHTML = S.paused
-    ? '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor" stroke="none"/></svg>'
-    : '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></svg>';
+function togglePause(){ if(!S.running)return; S.paused=!S.paused;
+  if(!S.paused)myLanes().forEach(i=>{const L=S.lanes[i];if(L&&!L.closed)L.nextAt=now()+Math.max(1000,L.pauseLeft||0)});
+  else myLanes().forEach(i=>{const L=S.lanes[i];if(L)L.pauseLeft=L.nextAt-now()});
+  $("#veil").classList.toggle("on",S.paused);
+  $("#pauseBtn").innerHTML=S.paused
+    ?'<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor" stroke="none"/></svg>'
+    :'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></svg>';
 }
-
 function endGame(){
-  S.running = false; clearInterval(S.tick);
-  const [a, b] = S.score;
-  let winner;
-  if (a > b) winner = S.names[0];
-  else if (b > a) winner = S.names[1];
-  else {
-    const u0 = S.lanes[0].status === "win" ? S.lanes[0].usedClues : 99;
-    const u1 = S.lanes[1].status === "win" ? S.lanes[1].usedClues : 99;
-    winner = u0 < u1 ? S.names[0] : u1 < u0 ? S.names[1] : null;
-  }
-  $("#winnerName").textContent = winner ? winner + " gewinnt" : "Unentschieden";
-  $("#finalScore").innerHTML = S.names.map((n, i) => `
-    <div class="fs ${winner === n ? "w" : ""}">
-      <div class="v">${fmtPts(S.score[i])}</div>
-      <div class="k">${esc(n)}</div>
-    </div>`).join("");
-  $("#solutions").innerHTML = CASES.map(c => `
-    <div class="solution">
-      <div class="who-did">${esc(c.file)}</div>
+  if($("#s-end").classList.contains("on"))return;
+  S.running=false; clearInterval(S.tick); S.phase="end"; if(S.mode==="room"&&S.host)pushRoom();
+  const a=S.players[0].score,b=S.players[1].score;
+  let w=null;
+  if(a>b)w=S.players[0].name; else if(b>a)w=S.players[1].name;
+  else{const u=[0,1].map(i=>S.lanes[i]&&S.lanes[i].status==="win"?S.lanes[i].used:99);
+    w=u[0]<u[1]?S.players[0].name:u[1]<u[0]?S.players[1].name:null}
+  $("#winName").textContent=w?w+" gewinnt":"Unentschieden";
+  $("#finalSc").innerHTML=S.players.map(p=>`<div class="fs ${w===p.name?"w":""}">
+    <div class="v">${pts(p.score)}</div><div class="k">${esc(p.name)}</div></div>`).join("");
+  $("#sols").innerHTML=S.players.map(p=>{const c=caseById(p.caseId); if(!c)return"";
+    return `<div class="sol"><div class="wd">${esc(c.file)} · ${esc(c.land)} ${c.year}</div>
       <h4>${esc(c.title)}</h4>
-      <p style="margin:8px 0 4px"><b style="color:var(--txt)">Täter: ${esc(c.solution.who)}</b></p>
+      <p style="margin:8px 0 4px"><b style="color:var(--tx)">Täter: ${esc(c.solution.who)}</b></p>
       <p>${esc(c.solution.text)}</p>
-      <p style="font-style:italic">„${esc(c.solution.quote)}“</p>
-      <div class="verdict-line">${esc(c.solution.verdict)}</div>
-    </div>`).join("");
-  $("#srcList").innerHTML = SOURCES.map(s =>
-    `<li><a href="${s.u}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a></li>`).join("");
-  sfxWin();
-  go("end");
+      ${c.solution.quote?'<p style="font-style:italic">„'+esc(c.solution.quote)+'“</p>':""}
+      <div class="vl">${esc(c.solution.verdict)}<br><b>${esc(c.solution.status||"")}</b></div>
+      <div style="font-family:var(--fM);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:16px 0 6px">Quellen &amp; Originaldokumente</div>
+      <ul class="lnks">${(c.links||[]).map(l=>'<li><span class="lk">'+esc(l.kind||"link")+'</span><a href="'+esc(l.u)+'" target="_blank" rel="noopener noreferrer">'+esc(l.t)+" ↗</a></li>").join("")}</ul></div>`}).join("");
+  sxWin(); go("end");
 }
-
-function resetGame(){
-  clearInterval(S.tick); clearInterval(S.briefTimer);
-  S.running = false; S.paused = false;
-  $("#pauseVeil").classList.remove("on");
-  go("setup"); syncSetup();
+function againSame(){
+  clearInterval(S.tick);clearInterval(S.briefT);S.running=false;S.paused=false;
+  $("#veil").classList.remove("on");
+  S.players.forEach(p=>{p.score=0;p.caseId=null}); S.lanes=[newLane(),newLane()];
+  renderPick(); go("pick");
 }
 
 /* ---------- Tastatur ---------- */
-document.addEventListener("keydown", e => {
-  const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-  if (typing) return;
-  if (e.code === "Space" && S.running){ e.preventDefault(); togglePause(); }
-  else if (e.key === "t" || e.key === "T") cycleTheme();
-  else if (e.key === "f" || e.key === "F") toggleFS();
-  else if (e.key === "Escape"){ closeAccuse(); }
-  else if ((e.key === "1" || e.key === "2") && S.running && !S.paused) openAccuse(+e.key - 1);
+document.addEventListener("keydown",e=>{
+  if(/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))return;
+  if(e.code==="Space"&&S.running){e.preventDefault();togglePause()}
+  else if(e.key==="t"||e.key==="T")cycleTheme();
+  else if(e.key==="f"||e.key==="F")toggleFS();
+  else if(e.key==="Escape")closeAcc();
+  else if(e.key==="s"||e.key==="S"){if(S.running&&!S.paused)myLanes().forEach(doSkip)}
+  else if((e.key==="1"||e.key==="2")&&S.running&&!S.paused){const i=+e.key-1;if(myLanes().includes(i))openAcc(i)}
 });
-$("#ovAccuse").addEventListener("click", e => { if (e.target.id === "ovAccuse") closeAccuse(); });
+$("#ovAcc").addEventListener("click",e=>{if(e.target.id==="ovAcc")closeAcc()});
 
 /* ---------- Init ---------- */
-["rClues", "rIntro", "rGap"].forEach(id => $("#" + id).addEventListener("input", syncSetup));
-$$("#themePicker .theme-dot").forEach(b => b.addEventListener("click", () => { setTheme(b.dataset.t); sfxClick(); }));
-setTheme(store.get("akt_theme") || "noir");
-syncSetup();
-
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-}
+$("#rulesBox").innerHTML=RULES.map(([h,t])=>
+  `<div><h3 style="font-size:18px;color:var(--ac);margin-bottom:5px">${h}</h3><p class="mu" style="font-size:14.5px">${t}</p></div>`).join("");
+["rClues","rIntro","rGap"].forEach(id=>$("#"+id).addEventListener("input",syncCfg));
+$$("#themePick .chip").forEach(b=>b.addEventListener("click",()=>{setTheme(b.dataset.t);sxClick()}));
+$$("#skipPick .chip").forEach(b=>b.addEventListener("click",()=>{S.cfg.skip=b.dataset.s;
+  $$("#skipPick .chip").forEach(x=>x.classList.toggle("sel",x===b));sxClick();if(S.mode==="room"&&S.host)pushRoom()}));
+$("#rCode").addEventListener("input",e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"")});
+setTheme(store.g("az_theme")||"noir");
+$("#homeStat").textContent=CASES.length+" FÄLLE · "+CASES.reduce((a,c)=>a+c.clues.length,0)+" HINWEISE · ALLE GERICHTLICH ENTSCHIEDEN";
+if(!CASES.length)$("#homeStat").textContent="FEHLER: cases.js wurde nicht geladen";
+syncCfg();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
