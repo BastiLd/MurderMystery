@@ -1,23 +1,27 @@
-<#
-    Aktenzeichen Ungelöst — Deployment nach GitHub Pages
-    Aufruf:  .\deploy.ps1 -RepoUrl "https://github.com/DEINNAME/aktenzeichen.git"
+﻿<#
+    AKTENZEICHEN - Erstes Deployment nach GitHub Pages
+    Aufruf:  .\deploy.ps1 -RepoUrl "https://github.com/BastiLd/MurderMystery.git"
 #>
 param(
-    [Parameter(Mandatory = $true)][string]$RepoUrl,
-    [string]$Message = "Aktenzeichen Ungelöst — Update",
+    [string]$RepoUrl = "https://github.com/BastiLd/MurderMystery.git",
+    [string]$Message = "Aktenzeichen Ungeloest",
     [string]$Branch  = "main"
 )
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 Set-Location -Path $PSScriptRoot
 
 Write-Host ""
-Write-Host "  AKTENZEICHEN — Deployment" -ForegroundColor Red
-Write-Host "  ------------------------------------" -ForegroundColor DarkGray
+Write-Host "  AKTENZEICHEN - Deployment" -ForegroundColor Red
+Write-Host "  ----------------------------------------" -ForegroundColor DarkGray
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Host "  Git ist nicht installiert. Download: https://git-scm.com/download/win" -ForegroundColor Yellow
+    Write-Host "  Git fehlt. Download: https://git-scm.com/download/win" -ForegroundColor Yellow
     exit 1
+}
+
+foreach ($l in @(".git\index.lock", ".git\HEAD.lock")) {
+    if (Test-Path $l) { Remove-Item $l -Force -ErrorAction SilentlyContinue }
 }
 
 if (-not (Test-Path ".git")) {
@@ -27,22 +31,12 @@ if (-not (Test-Path ".git")) {
 }
 
 $remotes = git remote
-if ($remotes -notcontains "origin") {
-    git remote add origin $RepoUrl
-} else {
-    git remote set-url origin $RepoUrl
-}
+if ($remotes -notcontains "origin") { git remote add origin $RepoUrl }
+else { git remote set-url origin $RepoUrl }
 
-Write-Host "  Dateien werden übertragen ..." -ForegroundColor Gray
-git add .
-
+git add -A
 $staged = git diff --cached --name-only
-if ([string]::IsNullOrWhiteSpace($staged)) {
-    Write-Host "  Keine Änderungen — nichts zu tun." -ForegroundColor Yellow
-} else {
-    git commit -m $Message | Out-Null
-}
-
+if (-not [string]::IsNullOrWhiteSpace($staged)) { git commit -m $Message | Out-Null }
 git push -u origin $Branch
 
 $slug = $RepoUrl -replace '.*github\.com[:/]', '' -replace '\.git$', ''
@@ -51,9 +45,6 @@ $repo = $slug.Split('/')[1]
 
 Write-Host ""
 Write-Host "  Fertig." -ForegroundColor Green
-Write-Host "  Jetzt noch einmalig auf GitHub:" -ForegroundColor Gray
-Write-Host "    Settings -> Pages -> Source: 'Deploy from a branch' -> $Branch / (root)" -ForegroundColor White
-Write-Host ""
-Write-Host "  Danach erreichbar unter:" -ForegroundColor Gray
-Write-Host "    https://$user.github.io/$repo/" -ForegroundColor Cyan
+Write-Host "  Einmalig auf GitHub: Settings -> Pages -> Deploy from a branch -> $Branch / (root)" -ForegroundColor Gray
+Write-Host ("    https://{0}.github.io/{1}/" -f $user, $repo) -ForegroundColor Cyan
 Write-Host ""
