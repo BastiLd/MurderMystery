@@ -1,7 +1,8 @@
 # AKTENZEICHEN UNGELÖST
 
-**20 reale, gerichtlich entschiedene Kriminalfälle aus 12 europäischen Ländern.**
-Ein Ermittlungsspiel für zwei — oder allein. Läuft im Browser, ohne Installation, auf Wunsch offline.
+**225 reale Kriminalfälle aus 48 Ländern mit 1.808 Ermittlungshinweisen.**
+Verfolge eine Spur, halte deine Beobachtung fest und prüfe deine Hypothese.
+Der neue Solo-Spurenmodus läuft in deinem Tempo; das klassische Turnier bleibt verfügbar.
 
 **Live:** https://bastild.github.io/MurderMystery/
 
@@ -11,8 +12,13 @@ Ein Ermittlungsspiel für zwei — oder allein. Läuft im Browser, ohne Installa
 
 Doppelklick auf **`index.html`**. Kein Node, kein npm, kein Build.
 
-> **Alte Version im Browser?** Einmal `https://bastild.github.io/MurderMystery/?frisch=1` öffnen.
-> Unten auf der Startseite steht die Version — aktuell ist **v3.0**.
+Auf der Startseite direkt den **Spurenmodus** starten. Eine kurze Fallaufnahme mit Ort,
+Datum und Opfer führt zur ersten Spur. Die ausführliche Akte bleibt zum Nachlesen im Archiv.
+
+Für den Offline-Betrieb die Website einmal vollständig online öffnen. App und Falldaten
+werden lokal gespeichert. Externe Quellen und der Zwei-Geräte-Modus benötigen Internet.
+Ein bereitstehendes Update unterbricht keine laufende Runde; die neue Fassung wird beim
+nächsten Öffnen geladen.
 
 ---
 
@@ -20,23 +26,50 @@ Doppelklick auf **`index.html`**. Kein Node, kein npm, kein Build.
 
 | | |
 |---|---|
-| **20** Fälle | aus 12 Ländern, 1993 bis 2024 |
-| **194** Ermittlungshinweise | jeder mit verlinkter Quelle |
-| **113** Verdächtige | mit Stellung, Motivlage und Gegenargumenten |
-| **53** Aktendokumente | Polizeiberichte, Gutachten, Protokolle als Faksimile |
-| **272** Quellen | Gerichtsurteile, PDFs, Presseartikel |
+| **225** Fälle | aus 48 Ländern, Falljahre 1964 bis 2026 |
+| **1.808** Ermittlungshinweise | jeder mit Quellenangabe |
+| **452** Personeneinträge | der tatsächlich dokumentierte Personenkreis pro Fall |
+| **55** Aktendokumente | Polizeiberichte, Gutachten, Protokolle als Faksimile |
+| **984** weiterführende Quellenlinks | zusätzlich zu den Quellen einzelner Hinweise; nicht dedupliziert |
 
 ---
 
-## Die vier Bereiche
+## Spurenmodus · der neue Solo-Einstieg
+
+**1 · Kurz einsteigen.** Eine kompakte Fallaufnahme genügt, um anzufangen.
+Ausführliche Biografien, Urteile und Auflösung stehen nicht vor der ersten Entscheidung.
+
+**2 · Spuren selbst verfolgen.** Du bestimmst, welchen verfügbaren Hinweis du als Nächstes
+öffnest. Es gibt keine Wartezeit zwischen den Hinweisen. Beobachtungen und eine eigene
+Hypothese landen in deinem Ermittlungsnotizbuch.
+
+**3 · Ein Dossier zusammenstellen.** Wähle die Hinweise aus, auf die du dich stützt, und
+formuliere deine Schlussfolgerung, bevor du die Auflösung öffnest. Das Spiel prüft keine
+Freitext-Begründung auf ihre inhaltliche Richtigkeit; die Notizen helfen dir beim Vergleich
+mit den belegten Feststellungen am Ende.
+
+**4 · Vergleichen und weitermachen.** Zum Abschluss werden Auflösung, tatsächliche Namen
+und Quellen zugänglich. Danach kannst du direkt einen noch nicht bearbeiteten Fall beginnen.
+Ein laufender Solo-Fall wird lokal gespeichert und lässt sich nach dem Schließen fortsetzen.
+
+Nicht jeder echte Fall ist ein Rätsel mit mehreren Verdächtigen. **57 Fälle** bieten einen
+Personenkreis für die Täterermittlung; **168 Fälle** werden als Rekonstruktion der Beweislage
+gespielt. Dafür werden keine zusätzlichen Verdächtigen oder falschen Spuren erfunden.
+
+Der Spurenmodus verändert die Darstellung und die Reihenfolge des Zugriffs, nicht die
+zugrunde liegenden historischen Falldaten. Der gesamte Datenbestand liegt für den
+Offline-Betrieb auf dem Gerät; der Spoilerschutz ist eine Spielhilfe, kein Zugriffsschutz.
+
+## Weitere Bereiche
 
 ### ⚖️ Turnier · Zwei Ermittler
 Jeder bekommt eine eigene Akte. Wer zuerst richtig anklagt, holt den Punkt.
 Auf **einem Gerät** (Split-Screen, offline) oder auf **zwei Handys** (Raum-Code, synchron).
 Als Einzelrunde, **Best of 3** oder **Best of 5**.
 
-### 🔍 Solo-Training
-Ein Fall, deine Uhr, kein Gegner. Zählt für deine Statistik.
+### 🔍 Klassisches Solo-Training
+Ein Fall mit der bisherigen Zeit- und Hinweiswertung. Es bleibt als Alternative zum
+selbstbestimmten Spurenmodus verfügbar und zählt für die klassische Statistik.
 
 ### 🗄️ Fall-Archiv
 Alle Fälle durchstöbern und filtern — nach Land, Jahrzehnt, Schwierigkeit, Länge, Einzeltäter oder Bande.
@@ -47,7 +80,7 @@ Trefferquote, Ø Hinweise bis zur Lösung, Bestenliste über alle Spieler. Bleib
 
 ---
 
-## Spielablauf
+## Klassischer Spielablauf
 
 **1 · Aktenstudium.** Ausführliches Opfer-Dossier, der letzte gesicherte Tag als Zeitachse,
 und der vollständige Personenkreis — jede Person mit Stellung, Verhältnis zum Opfer
@@ -81,26 +114,28 @@ Standardmäßig **unbegrenzt und ohne Strafe**. Umstellbar auf „kostet 0,1 Pun
 
 **Tastenkürzel:** `Leertaste` Pause · `S` Skip · `1`/`2` Anklage · `T` Optik · `F` Vollbild · `A` Archiv · `Esc` schließen
 
-**Empfehlung:** 7 Hinweise · 5 Min Aktenstudium · 4 Min Takt → rund 29 Minuten.
+**Klassische Voreinstellung:** bis zu 7 Hinweise · 5 Min Aktenstudium · 4 Min Takt.
+Für einen schnellen Einstieg ohne Wartezeiten ist der Spurenmodus gedacht.
 
 ---
 
 ## Originaldokumente
 
-Jeder Fall bringt **Faksimile** mit: Polizeiberichte, rechtsmedizinische Gutachten,
+Ein Teil der Fälle enthält **Faksimile**: Polizeiberichte, rechtsmedizinische Gutachten,
 Vernehmungs- und Gerichtsprotokolle — im Behördenton, mit Briefkopf, Aktenzeichen,
 Stempeln und geschwärzten Namen Dritter. Sie sind auf Basis der gerichtlichen
 Feststellungen nachgebaut; nichts darin steht, was nicht in den Quellen belegt ist.
 
-Wo es echte Gerichts-PDFs gibt, liegen sie zusätzlich bei. Einmalig herunterladen:
+Wo Gerichts-PDFs hinterlegt sind, lassen sie sich zusätzlich öffnen. Das vorhandene
+Werkzeug kann verlinkte PDFs lokal herunterladen; vor einer Veröffentlichung die
+heruntergeladenen Dateien und ihre Quellen prüfen:
 
 ```powershell
-cd C:\Users\basti\Documents\MurderRateSpielWeb
 .\download-pdfs.ps1
-.\push.ps1
 ```
 
-Danach erscheinen sie direkt im Spiel statt als externer Link.
+Im Spurenmodus werden die Originalquellen erst mit der Auflösung zugänglich.
+Nicht lokal gespeicherte Quellen benötigen eine Internetverbindung.
 
 ---
 
@@ -121,21 +156,31 @@ rechtskräftig freigesprochen und durfte deshalb nicht als Täter auftauchen.
 
 ## Aktualisieren
 
-```powershell
-cd C:\Users\basti\Documents\MurderRateSpielWeb
-.\push.ps1
-```
-
-Das Skript räumt hängengebliebene Git-Sperrdateien weg, committet und pusht in einem Zug.
-Nach etwa einer Minute live. Der Service Worker holt die neue Fassung automatisch —
-die Zeiten der eingefrorenen alten Version sind vorbei.
-
-**Falls Git blockiert** (`Unable to create index.lock`): Das erledigt `push.ps1` selbst.
-Von Hand ginge es so — beachte, dass PowerShell `Remove-Item` braucht, nicht `del /f`:
+Vor dem Veröffentlichen im Projektordner prüfen:
 
 ```powershell
-Remove-Item .git\index.lock -Force -ErrorAction SilentlyContinue
+node scripts/validate-cases.mjs
+node scripts/test-flow-core.mjs
+node scripts/test-offline.mjs
+node scripts/test-gameplay.mjs
+git status --short
+git diff --check
 ```
+
+Die Browser-Prüfung benötigt Playwright und Chrome/Chromium. Sie verwendet ein lokal
+installiertes `playwright`-Paket oder die vorhandene Codex-Laufzeit. Andere Installationen
+lassen sich über `PLAYWRIGHT_MODULE` (Modulpfad) und `CHROME_PATH` (Browserdatei) angeben.
+Sie prüft den Spielablauf, Wiederaufnahme, Handy-Ansichten und einen echten Offline-Neustart;
+Screenshots landen im lokalen Ordner `_work/`.
+
+Danach nur die überprüften Änderungen vormerken, committen und nach `main` pushen.
+GitHub Pages veröffentlicht den Stand unter der oben verlinkten Adresse.
+Bei Änderungen an den App-Dateien die Cache-Version in `sw.js` erhöhen und neue Dateien
+in `SHELL` aufnehmen. Die Offline-Prüfung kontrolliert auch die Dateien des Spurenmodus.
+
+Die älteren Hilfsskripte `push.ps1` und `deploy.ps1` verwenden `git add -A` und entfernen
+Sperrdateien. In einem Arbeitsordner mit weiteren uncommitteten Änderungen den gezielten
+Git-Ablauf verwenden. Eine Git-Sperre nur nach Prüfung entfernen, dass kein Git-Prozess läuft.
 
 ---
 
@@ -177,15 +222,22 @@ Namen Dritter in Dokumenten mit `███████` schwärzen — das Spiel
 | Datei | Zweck |
 |---|---|
 | `index.html` | Das Spiel: Struktur, Design, Logik |
+| `flow-core.js` | Fallaufbereitung und Regeln des Spurenmodus |
+| `flow.js`, `flow.css` | Oberfläche, Notizbuch und lokaler Spielstand des Spurenmodus |
 | `cases.js` | Falldaten (wird geladen) |
 | `cases.json` | Falldaten zum Bearbeiten |
 | `docs/` | heruntergeladene Original-PDFs |
 | `_research/` | Rohdaten der Recherche |
+| `_work/` | Lokale Recherche-Queue und Prüfberichte; nicht Teil der Website |
+| `scripts/validate-cases.mjs` | Prüft Falldaten und Gleichstand von JSON und JavaScript |
+| `scripts/test-flow-core.mjs` | Prüft die Spurenregeln und Aufbereitung aller 225 Fälle |
+| `scripts/test-offline.mjs` | Prüft Offline-Start, App-Dateien und Cache-Verhalten |
+| `scripts/test-gameplay.mjs` | Prüft Spielabläufe, Wiederaufnahme, Offline-Neustart und mobile Darstellung im Browser |
 | `manifest.json`, `sw.js`, `icon.svg` | App-Installation und Offline-Betrieb |
 | `download-pdfs.ps1` | lädt die Gerichts-PDFs herunter |
 | `push.ps1` | committet und pusht, räumt Git-Sperren weg |
 | `deploy.ps1` | Erstes Deployment nach GitHub Pages |
-| `CHANGELOG.md` | alle 271 Änderungen dieser Fassung |
+| `CHANGELOG.md` | bisherige Änderungen |
 
 ---
 

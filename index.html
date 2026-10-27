@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AKTENZEICHEN — Mord-Mystery-Turnier</title>
-<meta name="description" content="20 reale, gerichtlich abgeschlossene Kriminalfälle aus 12 Ländern. Ermittelt gegeneinander, allein oder im Turnier.">
+<title>AKTENZEICHEN — Folge der Spur</title>
+<meta name="description" content="225 reale Fallakten. Entdecke Spuren, prüfe deine Vermutung und rekonstruiere die Beweiskette — in deinem Tempo, auch offline.">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <style>
@@ -33,7 +33,7 @@
  --sh:0 14px 34px rgba(80,60,30,.22);--p1:#8c3b1e;--p2:#4a6070}
 :root[data-theme=blueprint]{--bg:#071a2b;--bg2:#0b2438;--pn:#0d2b42;--pn2:#123452;--ln:#1b4straight;--ln:#1b4666;--ln2:#245a80;
  --tx:#d8ecfa;--mu:#7fa8c4;--dm:#5b83a0;--ac:#ff7a45;--acs:#ff9c72;--ac2:#5ad1e6;
- --pa:#0f3консь;--pa:#0f3busy;--pa:#103a58;--pi:#dceefb;--pl:#2a628a;--st:#5ad1e6;--ok:#4ec9a0;--wn:#ffc76b;--gr:.03;--vg:.4;--p1:#ffc76b;--p2:#5ad1e6}
+ --pa:#103a58;--pi:#dceefb;--pl:#2a628a;--st:#5ad1e6;--ok:#4ec9a0;--wn:#ffc76b;--gr:.03;--vg:.4;--p1:#ffc76b;--p2:#5ad1e6}
 :root[data-theme=kontrast]{--bg:#000;--bg2:#0a0a0a;--pn:#111;--pn2:#181818;--ln:#444;--ln2:#666;
  --tx:#fff;--mu:#d0d0d0;--dm:#a0a0a0;--ac:#ff2d2d;--acs:#ff5c5c;--ac2:#ffd400;
  --pa:#fff;--pi:#000;--pl:#999;--st:#c00;--ok:#00d26a;--wn:#ffd400;--gr:0;--vg:0;--p1:#ffd400;--p2:#42a5f5}
@@ -437,9 +437,21 @@ footer.lg{border-top:1px solid var(--ln);margin-top:32px;padding:18px 0;font-siz
  .fx-fields .fr{grid-template-columns:1fr}
  .fx-fields .fk{border-right:none;border-bottom:1px solid var(--pl)}
 }
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.paper,.lane,.sol,.fld{min-width:0}
+.lined,.sol,.clue,.fx-body,.lt-sub,.lnks{overflow-wrap:anywhere}
+.wrap{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (max-width:480px){
+ .tabs .tab,.flagbtn,.mark{min-height:44px}
+ .tabs .tab{flex-shrink:0}
+ .filters select{max-width:100%}
+ .paper{padding:16px}
+ .fx-head{flex-wrap:wrap;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{.gh,.tabs,.lf,.nts,.skip,body::before,body::after{display:none!important}.pane{display:block!important;max-height:none}}
 </style>
+<link rel="stylesheet" href="flow.css">
 </head>
 <body>
 <a href="#main" class="skiplink">Zum Inhalt springen</a>
@@ -448,16 +460,16 @@ footer.lg{border-top:1px solid var(--ln);margin-top:32px;padding:18px 0;font-siz
 <!-- 1 HUB -->
 <section class="screen on" id="s-home"><div class="hero"><div style="max-width:1040px;width:100%">
  <div class="seal"><svg viewBox="0 0 100 100"><path d="M50 12 L84 32 v25 c0 19-14 30-34 37C30 87 16 76 16 57V32z" fill="none" stroke="var(--ac)" stroke-width="5"/><circle cx="50" cy="52" r="8" fill="var(--ac)"/><path d="M50 60 v14" stroke="var(--ac)" stroke-width="5" stroke-linecap="round"/></svg></div>
- <div class="kick">Mord-Mystery-Turnier · Reale Fälle · Echte Urteile</div>
+ <div class="kick">Das Ermittlungsarchiv · Reale Fälle · Dein Blick auf die Spuren</div>
  <h1>Aktenzeichen<em>Ungelöst</em></h1>
- <p class="lede">Gerichtlich abgeschlossene Kriminalfälle aus ganz Europa. Opferdossier, Verdächtigenkreis, Ermittlungsakte —
-   Hinweis für Hinweis rückt die Wahrheit näher. Wer den Täter zuerst benennt, gewinnt.</p>
+ <p class="lede">Ein Ort. Offene Fragen. Eine erste Spur.<br>Prüfe Belege, entwickle eine Vermutung und finde heraus, was wirklich zusammenpasst.</p>
+ <div id="flowEntry" class="flow-entry"></div>
  <div class="stats-strip" id="heroStats"></div>
  <div class="hub">
-  <button class="tile big" onclick="go('mode')"><span class="badge2">Klassiker</span><span class="ic">⚖️</span>
+  <button class="tile" onclick="go('mode')"><span class="badge2">Klassiker</span><span class="ic">⚖️</span>
     <h3>Turnier · Zwei Ermittler</h3><p>Jeder bekommt eine eigene Akte. Wer zuerst richtig anklagt, holt den Punkt. Auf einem Gerät oder auf zwei Handys.</p></button>
   <button class="tile" onclick="startSolo()"><span class="ic">🔍</span>
-    <h3>Solo-Training</h3><p>Allein gegen die Uhr. Ideal, um einen Fall vorher kennenzulernen.</p></button>
+    <h3>Klassisches Zeitspiel</h3><p>Solo mit einstellbarem Hinweis-Takt. Für den ursprünglichen Spielablauf mit vollständigem Dossier.</p></button>
   <button class="tile" onclick="openArchive()"><span class="ic">🗄️</span>
     <h3>Fall-Archiv</h3><p>Alle Fälle durchstöbern, filtern und komplett nachlesen — samt Auflösung und Originalquellen.</p></button>
   <button class="tile" onclick="openStats()"><span class="ic">📊</span>
@@ -476,8 +488,15 @@ footer.lg{border-top:1px solid var(--ln);margin-top:32px;padding:18px 0;font-siz
 
 <!-- 2 REGELN -->
 <section class="screen" id="s-rules"><div class="wrap narrow">
- <div class="pagehead"><div><div class="kick">Reglement</div><h1 class="h-xl">So läuft das Turnier</h1></div>
+ <div class="pagehead"><div><div class="kick">Spielregeln</div><h1 class="h-xl">So ermittelst du</h1></div>
   <button class="btn btn-g btn-s" onclick="go('home')">← Startseite</button></div>
+ <div class="card grid" style="margin-bottom:24px"><h2>Spurenmodus · Dein Tempo</h2>
+  <p>Beginne mit einer kurzen Fallaufnahme. Öffne eine Spur und halte fest, ob sie deine Vermutung belastet, entlastet oder noch offenlässt. Wähle dann den nächsten Ermittlungsansatz.</p>
+  <p>In einer <b>Ermittlung</b> prüfst du einen Personenkreis. In einer <b>Rekonstruktion</b> ordnest du gelesene Befunde ein. Für den Abschluss wählst du mindestens zwei Belege und formulierst deinen Gedankengang. Deine Freitext-Begründung wird nicht automatisch bewertet.</p>
+  <p>Nach einem unzutreffenden Abschluss kannst du weiter prüfen und einmal korrigieren. Öffnest du vorher einen Bericht mit Geständnis oder Urteil, zählt der Durchgang als begleitet. Im Abschluss stehen die Originalnamen, die Quellen und der dokumentierte Ausgang.</p>
+  <p>Deine laufende Akte wird lokal gespeichert. Über „Pause &amp; Startseite“ und „Ermittlung fortsetzen“ kannst du jederzeit unterbrechen und weitermachen.</p>
+  <button class="btn btn-p" onclick="FlowGame.start()">Ermittlung beginnen →</button></div>
+ <h2 style="margin-bottom:18px">Klassisches Zeitspiel &amp; Turnier</h2>
  <div class="card grid" id="rulesBox"></div>
  <div class="row" style="margin-top:20px"><button class="btn btn-p" onclick="go('mode')">Turnier starten</button></div>
  <footer class="lg">Jeder Hinweis nennt und verlinkt seine Quelle. Am Ende jeder Runde steht die vollständige Liste mit Urteilen, PDFs und Presseartikeln.</footer>
@@ -684,10 +703,11 @@ footer.lg{border-top:1px solid var(--ln);margin-top:32px;padding:18px 0;font-siz
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="cases.js"></script>
+<script src="flow-core.js"></script>
 <script>
 "use strict";
 /* ═══════════════ AKTENZEICHEN — Engine v3 ═══════════════ */
-const BUILD="v3.0 · 25.07.2026";
+const BUILD="v4.0 · 27.10.2026 · SPURENMODUS";
 const SB={url:"https://etgttnbcgbbzpudueavj.supabase.co",key:"sb_publishable_t_0TL8DIJN_GUzJJYzEdBQ_E3gY8Atw",tbl:"mm_rooms"};
 const CASES=(window.CASES||[]).slice();
 
@@ -701,7 +721,7 @@ const S={
  players:[{name:"Spieler 1",caseId:null,score:0},{name:"Spieler 2",caseId:null,score:0}],
  lanes:[null,null], acc:{lane:null,roles:{}}, arcCase:null, filt:{}, pickFilt:{}
 };
-const newLane=()=>({revealed:0,nextAt:0,closed:false,status:null,partial:false,used:0,skips:0,notes:"",pins:[],flags:[],docsSeen:[]});
+const newLane=()=>({revealed:0,nextAt:0,closed:false,status:null,partial:false,used:0,skips:0,notes:"",pins:[],flags:[],docsSeen:0});
 
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
@@ -745,7 +765,7 @@ function cycleTheme(){const o=["noir","clean","retro","blueprint","kontrast"];se
  toast("Optik: "+{noir:"Dark Noir",clean:"Klar & Hell",retro:"Retro-Akte",blueprint:"Blaupause",kontrast:"Hoher Kontrast"}[S.theme])}
 function applyFx(){document.body.style.setProperty("--gr",S.grain?"":"0");
  if(!S.grain){document.body.style.setProperty("--vg","0")}else{document.body.style.removeProperty("--vg");document.body.style.removeProperty("--gr")}
- document.body.style.animationPlayState=S.anim?"":"paused"}
+ document.documentElement.setAttribute("data-motion",S.anim?"on":"off")}
 const TOGS={sound:"swSound",grain:"swGrain",anim:"swAnim",track:"swTrack",docs:"swDocs",hard:"swHard",blind:"swBlind"};
 function tog(k){
  const key=k==="docs"?"docsOn":k; S[key]=!S[key];
@@ -792,14 +812,15 @@ function openStats(){
    <div class="card" style="padding:6px 10px"><table class="lb"><thead><tr><th>Fall</th><th>Land</th><th class="num">Versuche</th><th class="num">Gelöst</th></tr></thead><tbody>
    ${Object.entries(st.cases).map(([id,c])=>{const k=byId(id);return k?`<tr><td>${esc(k.title)}</td><td class="mu">${esc(k.land)}</td><td class="num">${c.n}</td><td class="num">${c.w}</td></tr>`:""}).join("")}
    </tbody></table></div>`:""}`;
+ if(window.FlowGame)$("#statsBox").insertAdjacentHTML("afterbegin",window.FlowGame.statsHTML());
  go("stats");
 }
-function resetStats(){if(confirm("Statistik und Bestenliste wirklich löschen?")){store.del("az_stats");openStats();toast("Statistik gelöscht")}}
+function resetStats(){if(confirm("Statistik und Bestenliste beider Spielarten wirklich löschen? Die laufende Akte bleibt erhalten.")){store.del("az_stats");store.del("az_flow_history_v1");openStats();toast("Statistik gelöscht")}}
 function exportStats(){
- const b=new Blob([JSON.stringify(ST(),null,2)],{type:"application/json"});
+ const b=new Blob([JSON.stringify({klassisch:ST(),spurenmodus:store.j("az_flow_history_v1",[])},null,2)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="aktenzeichen-statistik.json";a.click();toast("Datei gesichert")}
 function clearAll(){if(confirm("Alle gespeicherten Daten auf diesem Gerät löschen (Statistik, Einstellungen, Namen)?")){
- ["az_stats","az_theme","az_size","az_opts","az_name","az_notes"].forEach(store.del);location.reload()}}
+ ["az_stats","az_theme","az_size","az_opts","az_name","az_notes","az_flow_v1","az_flow_history_v1"].forEach(store.del);location.reload()}}
 
 /* ── Regeln ── */
 const RULES=[
@@ -1017,7 +1038,7 @@ function pickMode(m){S.mode=m;sxClick();S.round=1;S.wins=[0,0];
 function startSolo(){S.mode="solo1";S.round=1;S.wins=[0,0];S.format=1;
  S.players[0]={name:store.g("az_name")||"Ermittler",caseId:null,score:0};
  S.players[1]={name:"—",caseId:null,score:0};S.lanes=[newLane(),newLane()];openPick()}
-function soloThis(id){startSolo();S.players[0].caseId=id;toSetup()}
+function soloThis(id){if(window.FlowGame){window.FlowGame.start(id);return}startSolo();S.players[0].caseId=id;toSetup()}
 function openPick(){filterUI("pickFilters",S.pickFilt,renderPick);renderPick();go("pick")}
 
 async function sbFetch(path,opt){
@@ -1133,6 +1154,8 @@ function fairPick(){
  toast("Kein gleichwertiges Paar gefunden — Filter lockern");}
 function toSetup(){
  const solo=S.mode==="solo1";
+ $("#n2").closest(".fld").style.display=solo?"none":"";
+ $("#nameGrid").style.gridTemplateColumns=solo?"1fr":"";
  $("#nameGrid").style.display=(S.mode==="room")?"none":"";
  if(!solo&&S.mode!=="room"){$("#n1").value=S.players[0].name;$("#n2").value=S.players[1].name;
   $("#l1").textContent="Spieler 1 · "+byId(S.players[0].caseId).title;
@@ -1179,12 +1202,12 @@ function briefCard(i){
   <div class="lined"><p>${esc(c.victim.lastDay)}</p></div>
   <div class="sec-h">Personenkreis · ${c.suspects.length} Namen in der Akte${multi?" · mehrere Beteiligte möglich":""}</div>
   <div class="rost">${c.suspects.map(s=>`<div class="rp"><div class="av">${esc(s.init)}</div>
-   <div><div class="nm">${esc(s.name)}</div><div class="rl">${esc(s.role)}</div><div class="bi">${esc(s.bio)}</div></div></div>`).join("")}</div>
+   <div><div class="nm">${esc(s.name)}</div><div class="rl">${esc(s.role)}</div>${S.hard?"":'<div class="bi">'+esc(s.bio)+'</div>'}</div></div>`).join("")}</div>
   ${multi?`<div class="sec-h">Achtung</div><div class="lined"><p>In diesem Fall wurden mehrere Personen verurteilt — in unterschiedlichen Rollen. Bei der Anklage musst du jeder Person zuordnen, ob sie Täter oder Helfer war.</p></div>`:""}
   <div class="stamp">VERTRAULICH</div><div style="height:24px"></div></article>`}
 function buildBrief(){
  const idx=activeIdx();
- $("#briefGrid").style.gridTemplateColumns=idx.length>1?"repeat(auto-fit,minmax(400px,1fr))":"1fr";
+ $("#briefGrid").style.gridTemplateColumns=idx.length>1?"repeat(auto-fit,minmax(min(100%,400px),1fr))":"1fr";
  $("#briefGrid").innerHTML=idx.map(briefCard).join("");
  $("#readyBtn").style.display=(S.mode==="room"&&!S.host)?"none":"";
  S.briefLeft=S.cfg.intro*60;$("#bClock").textContent=mmss(S.briefLeft);
@@ -1259,6 +1282,7 @@ function beginPlay(sync){
  if(S.mode==="room")pushRoom()}
 function tick(){if(S.paused)return;
  activeIdx().forEach(i=>{const L=S.lanes[i];if(!L||L.closed||L.revealed>=S.cfg.clues)return;
+  if(S.accPending?.lane===i)return;
   const left=Math.round((L.nextAt-now())/1000);
   if(left<=5&&left>0)sxTick();
   if(left<=0)dropClue(i);else paintTimer(i)});
@@ -1277,7 +1301,7 @@ function paintTimer(i){
  $("#rg"+i).style.strokeDashoffset=String(157.08*(1-left/tot));
  $("#rg"+i).style.stroke=left<=20?"var(--ac2)":"var(--ac)";
  $("#rn"+i).textContent=L.revealed}
-function doSkip(i){const L=S.lanes[i];
+function doSkip(i){if(!S.running||S.paused||S.accPending?.lane===i)return;const L=S.lanes[i];
  if(!L||L.closed||L.revealed>=S.cfg.clues||S.cfg.skip==="off")return;
  L.skips++;if(S.cfg.skip==="cost")toast("Skip "+L.skips+" · kostet später "+pts(L.skips*.1)+" Punkte");
  dropClue(i);sxClick()}
@@ -1328,6 +1352,7 @@ function quitGame(){if(confirm("Runde wirklich abbrechen? Der Punktestand geht v
 
 /* ═══════ ANKLAGE ═══════ */
 function openAcc(i){
+ if(S.accPending)return;
  const L=S.lanes[i];if(!L||L.closed)return;
  const c=byId(S.players[i].caseId);S.acc={lane:i,roles:{}};sxClick();
  const multi=c.perpCount>1;
@@ -1351,13 +1376,16 @@ function cycleRole(b,multi){
   x.querySelector(".rolebadge").textContent=r==="taeter"?"Täter":r==="helfer"?"Helfer":"nicht beschuldigt"});
  $("#accGo").disabled=!Object.values(S.acc.roles).includes("taeter");sxClick()}
 function closeAcc(){$("#ovAcc").classList.remove("on");document.body.classList.remove("noscroll")}
-function fireAcc(){closeAcc();const ov=$("#ovCd");ov.classList.add("on");
+function fireAcc(){if(S.accPending||S.acc.lane==null||S.lanes[S.acc.lane]?.closed||!Object.values(S.acc.roles).includes("taeter"))return;
+ S.accPending={lane:S.acc.lane,roles:{...S.acc.roles},used:S.lanes[S.acc.lane].revealed};closeAcc();const ov=$("#ovCd");ov.classList.add("on");
  let n=3;$("#cdN").textContent=n;beep(440,.16,"square",.06);
  const iv=setInterval(()=>{n--;if(n>0){$("#cdN").textContent=n;beep(440,.16,"square",.06)}
   else{clearInterval(iv);ov.classList.remove("on");judge()}},900)}
 const setEq=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
 function judge(){
+ if(!S.accPending)return;S.acc=S.accPending;S.accPending=null;
  const i=S.acc.lane,c=byId(S.players[i].caseId),L=S.lanes[i];
+ if(!L||L.closed)return;
  const T=new Set(c.truth.taeter),H=new Set(c.truth.helfer||[]),ALL=new Set([...T,...H]);
  const mt=new Set(Object.keys(S.acc.roles).filter(k=>S.acc.roles[k]==="taeter"));
  const mh=new Set(Object.keys(S.acc.roles).filter(k=>S.acc.roles[k]==="helfer"));
@@ -1367,7 +1395,7 @@ function judge(){
  if(setEq(mt,T)&&setEq(mh,H)){
   gain=L.partial?.6:1;st="win";ic="ok";ti="Anklage erhoben — und sie hält.";
   tx="<b>"+esc(listed)+"</b>"+(H.size?" und die Rollenzuordnung":"")+" — genau so hat es das Gericht festgestellt. "+
-   esc(S.players[i].name)+" erhält "+pts(gain)+" Punkte, geknackt nach "+L.revealed+" von "+S.cfg.clues+" Hinweisen."}
+   esc(S.players[i].name)+" erhält "+pts(gain)+" Punkte, geknackt nach "+(S.acc.used??L.revealed)+" von "+S.cfg.clues+" Hinweisen."}
  else if(setEq(mt,T)){
   gain=L.partial?.4:.7;st="win";ic="ok";ti="Täter richtig — Rollen daneben.";
   tx="<b>"+esc(listed)+"</b> ist korrekt. Die Zuordnung der weiteren Beteiligten stimmt aber nicht: "+
@@ -1383,7 +1411,7 @@ function judge(){
  if(S.cfg.skip==="cost"&&gain>0){const pen=Math.min(gain,L.skips*.1);
   if(pen>0){gain=Math.round((gain-pen)*100)/100;tx+=" <span style='color:var(--wn)'>("+L.skips+" Skips: −"+pts(pen)+")</span>"}}
  S.players[i].score=Math.round((S.players[i].score+gain)*100)/100;
- if(close){L.closed=true;L.status=st==="half"?"lose":st;L.used=L.revealed;
+ if(close){L.closed=true;L.status=st==="half"?"lose":st;L.used=S.acc.used??L.revealed;
   recordRound(S.players[i].name,c.id,L.status,L.used,gain)}
  (st==="win"?sxWin:st==="half"?sxHalf:sxLose)();
  $("#resIc").innerHTML=`<div class="ricon ${ic}">`+(ic==="ok"?'<svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>':
@@ -1474,6 +1502,7 @@ function togglePause(){if(!S.running)return;S.paused=!S.paused;
 
 /* ═══════ TASTATUR & INIT ═══════ */
 document.addEventListener("keydown",e=>{
+ if(window.FlowGame?.active())return;
  if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
  if(e.key==="Escape"){closeAcc();closeDoc();return}
  if(e.code==="Space"&&S.running){e.preventDefault();togglePause()}
@@ -1498,12 +1527,12 @@ $("#rCode").addEventListener("input",e=>{e.target.value=e.target.value.toUpperCa
 
 setTheme(store.g("az_theme")||"noir");setSize(store.g("az_size")||"m");
 const o=store.j("az_opts",null);if(o){Object.assign(S,o);["sound","grain","anim"].forEach(k=>{const e=$("#"+TOGS[k]);if(e)e.classList.toggle("on",S[k])});applyFx()}
-const heroNums=[[CASES.length,"Fälle"],[CASES.reduce((a,c)=>a+c.clueCount,0),"Hinweise"],
+const heroNums=[[CASES.length,"Fälle"],[CASES.reduce((a,c)=>a+(Number.isFinite(c.clueCount)?c.clueCount:(Array.isArray(c.clues)?c.clues.length:0)),0),"Hinweise"],
  [uniq(CASES.map(c=>c.land)).length,"Länder"],[CASES.reduce((a,c)=>a+c.docs.length,0),"Aktendokumente"],
  [CASES.reduce((a,c)=>a+c.suspects.length,0),"Verdächtige"]];
 $("#heroStats").innerHTML=heroNums.map(([v,k])=>`<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
-$("#buildStamp").textContent=BUILD+" · OFFLINE SPIELBAR · KEINE DATEN VERLASSEN DIESES GERÄT";
-$("#storeInfo").innerHTML="Auf diesem Gerät gespeichert: Optik, Schriftgröße, Toneinstellung, Spielername und deine Statistik.<br>Nichts davon verlässt den Browser.";
+$("#buildStamp").textContent=BUILD+" · SOLO & EIN-GERÄT-TURNIER OFFLINE SPIELBAR";
+ $("#storeInfo").innerHTML="Auf diesem Gerät gespeichert: Optik, Schriftgröße, Toneinstellung, Spielername, Statistiken und die laufende Akte im Spurenmodus samt Notizen und Beweismappe.<br>Im Zwei-Geräte-Modus werden Raum- und Spieldaten über den Spielserver synchronisiert. Externe Quellen werden beim Öffnen vom jeweiligen Anbieter geladen.";
 if(!CASES.length)$("#buildStamp").textContent="FEHLER: cases.js wurde nicht geladen";
 syncCfg();
 const qp=new URLSearchParams(location.search);
@@ -1513,9 +1542,12 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   navigator.serviceWorker.register("sw.js").then(reg=>{
    reg.addEventListener("updatefound",()=>{const nw=reg.installing;if(!nw)return;
     nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller){
-     toast("Neue Version gefunden — lade neu …");nw.postMessage("skipWaiting")}})});
+     toast("Neue Version bereit. Sie wird beim nächsten Öffnen geladen.")}})});
    setInterval(()=>reg.update().catch(()=>{}),60000)}).catch(()=>{});
-  let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})})}
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+   if(S.running||S.phase==="brief")toast("Update bereit. Deine laufende Runde bleibt geöffnet.");
+  })})}
 </script>
+<script src="flow.js"></script>
 </body>
 </html>

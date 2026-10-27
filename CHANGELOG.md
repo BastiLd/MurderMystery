@@ -1,4 +1,21 @@
-# AKTENZEICHEN UNGELÖST — Änderungen v3.0
+# AKTENZEICHEN UNGELÖST — Änderungen
+
+## v4.0 · 27. Oktober 2026 · Spurenmodus
+
+- Neuer Solo-Einstieg mit kurzer Lageübersicht, selbst gewählten Spuren und eigenem Tempo.
+- Zwei Spielarten passend zur Aktenlage: 57 Ermittlungen mit echter Personenauswahl und 168 Rekonstruktionen der dokumentierten Belege.
+- Personenkennungen und zurückgestellte Titel, Biografien und Abschlussberichte reduzieren vorzeitige Auflösungen. Wer einen Abschlussbericht öffnet, spielt einen als begleitet gekennzeichneten Durchgang.
+- Hinweise einordnen, Notizen festhalten und mindestens zwei Belege zu einer eigenen Beweismappe verbinden. Rollen bzw. Aktenfragen werden geprüft; die persönliche Begründung wird ausdrücklich nicht automatisch bewertet.
+- Nach einer falschen Zuordnung ein weiterer Versuch, möglichst mit einer zusätzlichen ausgewerteten Spur. Danach vollständige Auflösung und direkter Einstieg in eine weitere offene Akte.
+- Automatisch gespeicherter Fortschritt, Notizen und eigene Spurenmodus-Statistik auf diesem Gerät.
+- Neues Fallarchiv mit Suche und Filtern, mobile Darstellung bis 320 Pixel Breite sowie Offline-Zugriff auf den Spurenmodus.
+- Alle 225 bestehenden Fälle aus 48 Ländern mit 1.808 Hinweisen veröffentlicht; Falldaten und lokale Recherche-Queue durch den Umbau unverändert.
+- Klassisches Zeitspiel und Mehrspielermodi bleiben verfügbar. Doppelte Abschlüsse im Zeitspiel werden verhindert; die schwierige Einweisung verrät keine Biografien mehr.
+- Prüfung: 225 Fälle ohne Validierungsfehler, zehn Offline-Prüfungen und 44 Browser-Prüfungen bestanden. Die 45 bestehenden Datenwarnungen betreffen ältere Fälle.
+
+---
+
+## v3.0 · Bisherige Änderungen
 
 Vollständige Liste aller Neuerungen gegenüber der ersten Fassung.
 

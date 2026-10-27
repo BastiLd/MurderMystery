@@ -1,7 +1,7 @@
 {
- "name":"Aktenzeichen Ungelöst — Mord-Mystery-Turnier",
+ "name":"Aktenzeichen Ungelöst — Spur für Spur",
  "short_name":"Aktenzeichen",
- "description":"20 reale, gerichtlich abgeschlossene Kriminalfälle aus 12 Ländern. Ermittelt gegeneinander, allein oder im Turnier.",
+ "description":"225 reale Fälle aus 48 Ländern. Verfolge Spuren, entwickle eine Hypothese und stelle dein Dossier zusammen. Solo im eigenen Tempo oder im klassischen Turnier.",
  "start_url":"./index.html","scope":"./","display":"standalone","orientation":"any",
  "background_color":"#0a0b0d","theme_color":"#0a0b0d","lang":"de","categories":["games","education"],
  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
